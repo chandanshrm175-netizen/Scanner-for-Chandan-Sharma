@@ -1014,12 +1014,12 @@
             <span class="sec-label">1. Remote Nightly JSON Feed</span>
             <span id="syncStatusText" class="mono" style="font-size:0.72rem;color:var(--pos);">Snapshot: 27 Dec 2026</span>
           </div>
-          <p class="modal-p">Point to a hosted <code class="mono">newscan-data.json</code> URL for nightly refreshes.</p>
-          <input id="remoteUrlInput" class="url-input" type="url" placeholder="https://yourusername.github.io/scanner/newscan-data.json" />
+          <p class="modal-p">The dashboard reads the committed <code class="mono">newscan-data.json</code> snapshot on page load. GitHub Actions updates it nightly after an authenticated snapshot feed has been configured in repository secrets.</p>
+          <input id="remoteUrlInput" class="url-input" type="url" placeholder="./newscan-data.json" />
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-secondary);cursor:pointer;">
               <input id="autoSyncCheck" type="checkbox" />
-              <span>Auto-sync on page load</span>
+              <span>Auto-sync latest committed snapshot on page load</span>
             </label>
             <button id="syncNowBtn" class="btn-primary">Sync Now</button>
           </div>
@@ -1038,7 +1038,7 @@
 
         <div class="modal-sec">
           <span class="sec-label">3. GitHub Actions Nightly Refresh · 9:30 PM IST</span>
-          <p class="modal-p">The scheduled job lives in <code class="mono">.github/workflows/nightly.yml</code>. It refreshes the StockScans snapshot and preserves each stock's first-seen date. Automated refresh requires a supported StockScans OAuth bearer or refresh credential saved as GitHub Actions secrets.</p>
+          <p class="modal-p">The scheduled job lives in <code class="mono">.github/workflows/nightly.yml</code>. It refreshes the committed snapshot from a private, authenticated StockScans export/API feed and preserves each stock's first-seen date. Set <code class="mono">STOCKSCANS_SNAPSHOT_URL</code> in GitHub Actions secrets after obtaining a supported feed from StockScans.</p>
           <p class="modal-p"><a class="ss-link" href="https://github.com/chandanshrm175-netizen/Scanner-for-Chandan-Sharma/actions" target="_blank" rel="noopener noreferrer">Open refresh history in GitHub Actions ↗</a></p>
         </div>
       </div>
@@ -1287,6 +1287,7 @@
       // 1. New Controls
       newMode: "buckets",   // "buckets" | "feed"
       newCatId: null,
+      newSubfolder: null,
       newSource: "ALL",     // "ALL" | "TV Interview" | "Quant Scan" | "Exchange Filing"
       newSearch: "",
 
@@ -1347,11 +1348,12 @@
     // =========================================================================
     // 7. SECTION 1: "1. NEW" (BUG-FREE PERSISTENT SEARCH + LIVE RESULTS)
     // =========================================================================
-    function matchesNewSignal(sig, queryLower, requiredCatId = null) {
+    function matchesNewSignal(sig, queryLower, requiredCatId = null, requiredSubfolder = null) {
       if (!sig) return false;
       if (state.newSource !== "ALL" && safeStr(sig.sourceType) !== state.newSource) return false;
       const cats = Array.isArray(sig.cats) ? sig.cats : [];
       if (requiredCatId && !cats.includes(requiredCatId)) return false;
+      if (requiredSubfolder && safeStr(sig.subfolder) !== requiredSubfolder) return false;
       if (!queryLower) return true;
 
       const catNames = cats.map(id => CAT_TITLE_MAP[id] || id).join(" ");
@@ -1506,22 +1508,14 @@
       // Mode 2: Drilled into a specific category
       if (state.newCatId) {
         const catMeta = NEW_CATEGORIES_META.find(c => c.id === state.newCatId);
-        const list = state.newSignals
-          .filter(s => matchesNewSignal(s, q, state.newCatId))
-          .sort((a, b) => safeStr(b.date).localeCompare(safeStr(a.date)));
-
-        mount.innerHTML = `
-          <button id="backToCatsBtn" class="back-btn">← Back to 1. New Categories</button>
-          <div class="search-results-banner">
-            <span class="search-results-title">${esc(catMeta ? catMeta.title : "")} · ${list.length} Signal${list.length === 1 ? "" : "s"}</span>
-          </div>
-          ${list.length ? `<div class="signals-grid">${list.map(renderSignalCardHtml).join("")}</div>` : renderNewEmptyState()}
-        `;
-
-        document.getElementById("backToCatsBtn").addEventListener("click", () => {
-          state.newCatId = null;
-          renderNewResults();
-        });
+        const list = state.newSignals.filter(s => matchesNewSignal(s, q, state.newCatId, state.newSubfolder)).sort((a, b) => safeStr(b.date).localeCompare(safeStr(a.date)));
+        const folders = (catMeta?.subfolders || []).map(label => '<button class="subfolder-chip" data-subfolder="' + esc(label) + '" aria-pressed="' + (state.newSubfolder === label) + '" style="cursor:pointer;">' + esc(label) + '</button>').join("");
+        mount.innerHTML = '<button id="backToCatsBtn" class="back-btn">← Back to NEW folders</button>' +
+          '<div class="search-results-banner"><span class="search-results-title">' + esc(catMeta ? catMeta.title : "") + (state.newSubfolder ? " / " + esc(state.newSubfolder) : "") + " · " + list.length + " Signals</span></div>" +
+          '<div class="category-subfolders" style="margin:0 0 14px;"><button class="subfolder-chip" data-subfolder="" style="cursor:pointer;">All subfolders</button>' + folders + '</div>' +
+          (list.length ? '<div class="signals-grid">' + list.map(renderSignalCardHtml).join("") + '</div>' : renderNewEmptyState());
+        document.getElementById("backToCatsBtn").addEventListener("click", () => { state.newCatId = null; state.newSubfolder = null; renderNewResults(); });
+        mount.querySelectorAll("[data-subfolder]").forEach(button => button.addEventListener("click", () => { state.newSubfolder = button.dataset.subfolder || null; renderNewResults(); }));
         if (!list.length) bindNewEmptyReset();
         return;
       }
@@ -1583,6 +1577,7 @@
       mount.querySelectorAll(".category-row").forEach(row => {
         row.addEventListener("click", () => {
           state.newCatId = row.dataset.cat;
+          state.newSubfolder = null;
           renderNewResults();
         });
       });
