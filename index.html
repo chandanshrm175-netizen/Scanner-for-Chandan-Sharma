@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandan's Equity Research Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. 7 SILENT AUTO-DAILY INSTITUTIONAL THEMES (Sun=0 .. Sat=6)
+       ========================================================================= */
+    :root {
+      --root-fs: 14.5px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 7px;
+      --radius-md: 11px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.52);
+    }
+
+    /* 0. Sunday: Obsidian Equity */
+    [data-theme="obsidian"] {
+      --bg-page: #0B0E14;
+      --bg-card: #131822;
+      --bg-card-hover: #19202D;
+      --bg-elevated: #1E2636;
+      --border: #252E3F;
+      --border-hover: #36435B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-bg: rgba(56, 189, 248, 0.13);
+      --accent-border: rgba(56, 189, 248, 0.34);
+      --pos: #10B981;
+      --pos-bg: rgba(16, 185, 129, 0.13);
+      --pos-border: rgba(16, 185, 129, 0.32);
+      --neg: #F43F5E;
+      --neg-bg: rgba(244, 63, 94, 0.13);
+      --neg-border: rgba(244, 63, 94, 0.32);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.32);
+      --table-head: #0F131C;
+      --monogram-bg: linear-gradient(135deg, #38BDF8, #0284C7);
+      --monogram-fg: #04101A;
+    }
+
+    /* 1. Monday: Midnight Terminal */
+    [data-theme="midnight"] {
+      --bg-page: #0A101D;
+      --bg-card: #111A2E;
+      --bg-card-hover: #17233D;
+      --bg-elevated: #1D2C4C;
+      --border: #223357;
+      --border-hover: #324A7D;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #60A5FA;
+      --accent-bg: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.36);
+      --pos: #34D399;
+      --pos-bg: rgba(52, 211, 153, 0.13);
+      --pos-border: rgba(52, 211, 153, 0.32);
+      --neg: #FB7185;
+      --neg-bg: rgba(251, 113, 133, 0.13);
+      --neg-border: rgba(251, 113, 133, 0.32);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.34);
+      --table-head: #0D1526;
+      --monogram-bg: linear-gradient(135deg, #60A5FA, #2563EB);
+      --monogram-fg: #061022;
+    }
+
+    /* 2. Tuesday: Carbon Graphite */
+    [data-theme="graphite"] {
+      --bg-page: #111214;
+      --bg-card: #1A1C20;
+      --bg-card-hover: #22252A;
+      --bg-elevated: #282C33;
+      --border: #2E333B;
+      --border-hover: #424954;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #F59E0B;
+      --accent-bg: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.36);
+      --pos: #34D399;
+      --pos-bg: rgba(52, 211, 153, 0.12);
+      --pos-border: rgba(52, 211, 153, 0.30);
+      --neg: #F87171;
+      --neg-bg: rgba(248, 113, 113, 0.12);
+      --neg-border: rgba(248, 113, 113, 0.30);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.34);
+      --table-head: #15171A;
+      --monogram-bg: linear-gradient(135deg, #F59E0B, #D97706);
+      --monogram-fg: #140D02;
+    }
+
+    /* 3. Wednesday: Institutional Ivory */
+    [data-theme="ivory"] {
+      --bg-page: #F8F7F4;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F5F3EE;
+      --bg-elevated: #EFECE5;
+      --border: #E5E1D8;
+      --border-hover: #CCC6B8;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #1E3A8A;
+      --accent-bg: rgba(30, 58, 138, 0.09);
+      --accent-border: rgba(30, 58, 138, 0.28);
+      --pos: #047857;
+      --pos-bg: rgba(4, 120, 87, 0.10);
+      --pos-border: rgba(4, 120, 87, 0.28);
+      --neg: #BE123C;
+      --neg-bg: rgba(190, 18, 60, 0.09);
+      --neg-border: rgba(190, 18, 60, 0.25);
+      --warn: #B45309;
+      --warn-bg: rgba(180, 83, 9, 0.10);
+      --warn-border: rgba(180, 83, 9, 0.26);
+      --table-head: #F2EFE9;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-pop: 0 18px 48px rgba(15, 23, 42, 0.16);
+      --monogram-bg: linear-gradient(135deg, #1E3A8A, #172554);
+      --monogram-fg: #FFFFFF;
+    }
+
+    /* 4. Thursday: Pine Reserve */
+    [data-theme="pine"] {
+      --bg-page: #0B1310;
+      --bg-card: #121E19;
+      --bg-card-hover: #172721;
+      --bg-elevated: #1D3129;
+      --border: #223A31;
+      --border-hover: #325447;
+      --text-primary: #ECFDF5;
+      --text-secondary: #9BB5AA;
+      --text-muted: #6B857A;
+      --accent: #34D399;
+      --accent-bg: rgba(52, 211, 153, 0.13);
+      --accent-border: rgba(52, 211, 153, 0.34);
+      --pos: #4ADE80;
+      --pos-bg: rgba(74, 222, 128, 0.12);
+      --pos-border: rgba(74, 222, 128, 0.30);
+      --neg: #FB7185;
+      --neg-bg: rgba(251, 113, 133, 0.12);
+      --neg-border: rgba(251, 113, 133, 0.30);
+      --warn: #EAB308;
+      --warn-bg: rgba(234, 179, 8, 0.13);
+      --warn-border: rgba(234, 179, 8, 0.32);
+      --table-head: #0E1814;
+      --monogram-bg: linear-gradient(135deg, #34D399, #059669);
+      --monogram-fg: #04130D;
+    }
+
+    /* 5. Friday: Swiss Editorial Light */
+    [data-theme="swiss"] {
+      --bg-page: #F4F6F8;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFC;
+      --bg-elevated: #EBF0F5;
+      --border: #DCE3EC;
+      --border-hover: #BFCBDC;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent: #2563EB;
+      --accent-bg: rgba(37, 99, 235, 0.09);
+      --accent-border: rgba(37, 99, 235, 0.26);
+      --pos: #059669;
+      --pos-bg: rgba(5, 150, 105, 0.10);
+      --pos-border: rgba(5, 150, 105, 0.26);
+      --neg: #DC2626;
+      --neg-bg: rgba(220, 38, 38, 0.09);
+      --neg-border: rgba(220, 38, 38, 0.24);
+      --warn: #D97706;
+      --warn-bg: rgba(217, 119, 6, 0.10);
+      --warn-border: rgba(217, 119, 6, 0.26);
+      --table-head: #EFF3F7;
+      --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-pop: 0 18px 48px rgba(17, 24, 39, 0.16);
+      --monogram-bg: linear-gradient(135deg, #2563EB, #1E40AF);
+      --monogram-fg: #FFFFFF;
+    }
+
+    /* 6. Saturday: Burgundy Executive */
+    [data-theme="burgundy"] {
+      --bg-page: #140E11;
+      --bg-card: #1E1519;
+      --bg-card-hover: #271B21;
+      --bg-elevated: #302128;
+      --border: #382730;
+      --border-hover: #523946;
+      --text-primary: #FAF5F7;
+      --text-secondary: #BFA8B2;
+      --text-muted: #8C7580;
+      --accent: #FB7185;
+      --accent-bg: rgba(251, 113, 133, 0.14);
+      --accent-border: rgba(251, 113, 133, 0.35);
+      --pos: #34D399;
+      --pos-bg: rgba(52, 211, 153, 0.12);
+      --pos-border: rgba(52, 211, 153, 0.30);
+      --neg: #F43F5E;
+      --neg-bg: rgba(244, 63, 94, 0.14);
+      --neg-border: rgba(244, 63, 94, 0.34);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.32);
+      --table-head: #181115;
+      --monogram-bg: linear-gradient(135deg, #FB7185, #BE123C);
+      --monogram-fg: #18090D;
+    }
+
+    /* =========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: var(--root-fs);
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: font-size 0.16s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: radial-gradient(ellipse at 82% 9%, color-mix(in srgb, var(--bg-page) 8%, transparent) 0%, var(--bg-page) 78%), var(--daily-wallpaper);
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    /* =========================================================================
+       3. STICKY HEADER & CLEAN MINIMAL TOOLBAR
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .monogram {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--monogram-bg);
+      color: var(--monogram-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+    }
+
+    .brand-title {
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--pos);
+      box-shadow: 0 0 8px var(--pos);
+      display: inline-block;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Font Size Segmented Pill */
+    .font-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .font-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .font-btn:hover { color: var(--text-primary); }
+    .font-btn.active {
+      background-color: var(--bg-elevated);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { background-color: var(--bg-card-hover); border-color: var(--border-hover); }
+
+    /* Primary Nav Bar */
+    .nav-row {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .primary-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .primary-tab:hover { color: var(--text-primary); }
+    .primary-tab.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .primary-tab.active .tab-count { color: var(--accent); border-color: var(--accent-border); }
+
+    /* =========================================================================
+       4. MAIN LAYOUT & SHARED CONTROLS
+       ========================================================================= */
+    .main { flex: 1; padding: 18px 0 48px; }
+
+    .controls-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pill-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 500;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .pill-btn.active {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+    .pill-btn.active-pos {
+      background-color: var(--pos-bg);
+      color: var(--pos);
+      border-color: var(--pos-border);
+      font-weight: 600;
+    }
+    .pill-btn.active-neg {
+      background-color: var(--neg-bg);
+      color: var(--neg);
+      border-color: var(--neg-border);
+      font-weight: 600;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 34px 0 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .search-clear.visible { display: flex; }
+    .search-clear:hover { color: var(--text-primary); background-color: var(--bg-elevated); }
+
+    .select-ctrl {
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .select-ctrl:focus { border-color: var(--accent); }
+
+    /* =========================================================================
+       5. SECTION 1: UNIFIED "1. NEW" (8 CATEGORIES + LIVE SEARCH RESULTS)
+       ========================================================================= */
+    .search-results-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .search-results-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .category-list {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .category-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.14s ease;
+    }
+    .category-row:last-child { border-bottom: none; }
+    .category-row:hover { background-color: var(--bg-card-hover); }
+    .category-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .category-row:hover .category-title { color: var(--accent); }
+    .category-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+    .category-subfolders { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+    .subfolder-chip { display:inline-flex; border:1px solid var(--border); background:var(--bg-page); color:var(--text-muted); border-radius:999px; padding:2px 7px; font-size:0.66rem; line-height:1.4; white-space:nowrap; }
+    .es2-method-note { margin:-2px 0 13px; padding:10px 13px; border:1px solid var(--accent-border); border-radius:var(--radius-md); background:var(--accent-bg); color:var(--text-secondary); font-size:0.78rem; line-height:1.55; }
+    .category-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .cat-breakdown { display: none; gap: 6px; font-family: var(--font-mono); font-size: 0.69rem; }
+    @media (min-width: 640px) { .cat-breakdown { display: inline-flex; } }
+    .category-count {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      min-width: 28px;
+      text-align: right;
+      color: var(--text-primary);
+    }
+
+    .signals-grid { display: flex; flex-direction: column; gap: 10px; }
+    .signal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .signal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .signal-summary { margin-top: 8px; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.52; }
+    .signal-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .signal-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .src-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .src-iv { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .src-qs { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .src-fl { background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .back-btn:hover { text-decoration: underline; }
+
+    .empty-state {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       6. SECTION 2: INSTITUTIONAL 6-COLUMN EARLY STAGE 2 TABLE
+       ========================================================================= */
+    .table-shell {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+
+    table.es2-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    .es2-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--table-head);
+      border-bottom: 1px solid var(--border-hover);
+      padding: 12px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .es2-table thead th:hover { color: var(--text-primary); }
+    .es2-table thead th.sorted { color: var(--accent); }
+    .es2-table thead th.num, .es2-table tbody td.num { text-align: right; }
+    .es2-table thead th.col-sl { width: 58px; text-align: center; }
+    .es2-table tbody td.col-sl { text-align: center; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.78rem; }
+
+    .sort-arrow { display: inline-block; margin-left: 4px; font-size: 0.7rem; opacity: 0.45; }
+    .es2-table thead th.sorted .sort-arrow { opacity: 1; color: var(--accent); }
+
+    .es2-table tbody tr { border-bottom: 1px solid var(--border); transition: background-color 0.12s ease; }
+    .es2-table tbody tr:last-child { border-bottom: none; }
+    .es2-table tbody tr:hover { background-color: var(--bg-card-hover); }
+    .es2-table tbody td { padding: 12px 14px; vertical-align: top; }
+
+    .stock-cell { min-width: 215px; }
+    .stock-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-new { background-color: var(--pos); box-shadow: 0 0 6px var(--pos); }
+    .dot-active { background-color: var(--accent); }
+    .dot-deleted { background-color: var(--neg); }
+
+    .stock-name { font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .stock-sub { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .ticker-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .ss-link {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ss-link:hover { text-decoration: underline; }
+
+    .sector-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mcap-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    .days-cell { white-space: nowrap; }
+    .days-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .days-badge.fresh { background-color: var(--pos-bg); color: var(--pos); border-color: var(--pos-border); }
+    .days-badge.exited { background-color: var(--neg-bg); color: var(--neg); border-color: var(--neg-border); }
+    .days-sub { display: block; font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); margin-top: 3px; }
+
+    .trigger-cell { min-width: 280px; max-width: 440px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.48; }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background-color: var(--table-head);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .page-controls { display: flex; align-items: center; gap: 6px; }
+    .page-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+
+    /* =========================================================================
+       7. MODAL & TOASTS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-pop);
+    }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-sec {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sec-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+    .modal-p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+    .url-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      outline: none;
+    }
+    .url-input:focus { border-color: var(--accent); }
+    .btn-primary {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--monogram-fg);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .btn-secondary {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn-secondary:hover { background-color: var(--bg-card-hover); }
+    .code-pre {
+      background-color: #07090D;
+      color: #D1D5DB;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-pop);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER (NO THEME SWITCHER — SILENT AUTO-DAILY THEME) -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="monogram">CS</div>
+          <div>
+            <h1 class="brand-title">Chandan's Equity Research Desk</h1>
+            <div class="brand-sub">
+              <span class="live-dot"></span>
+              <span id="headerSubtitle">Indian Equities · StockScans research workspace</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <!-- Font Size Control -->
+          <div class="font-pill" role="group" aria-label="Font size">
+            <button class="font-btn" data-fs="13" title="Compact (13px)">A-</button>
+            <button class="font-btn active" data-fs="14.5" title="Standard (14.5px)">A</button>
+            <button class="font-btn" data-fs="16" title="Large (16px)">A+</button>
+            <button class="font-btn" data-fs="18" title="Extra Large (18px)">XL</button>
+          </div>
+
+          <!-- Refresh / Sync -->
+          <button id="openSyncBtn" class="tool-btn" title="Nightly Auto-Sync &amp; JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+              <path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+            </svg>
+            <span>Refresh / Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRIMARY TWO-TAB NAVIGATION -->
+      <nav class="nav-row" aria-label="Scanner sections">
+        <div class="primary-tabs">
+          <button id="tabNew" class="primary-tab active">
+            <span>1. NEW Framework</span>
+            <span id="badgeNew" class="tab-count">0</span>
+          </button>
+          <button id="tabEs2" class="primary-tab">
+            <span>2. Early Stage 2</span>
+            <span id="badgeEs2" class="tab-count">66</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main">
+    <div class="container" id="appRoot"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Chandan’s Equity Research Desk · Indian Equities</span>
+      <span class="mono">StockScans research snapshots · Daily visual refresh</span>
+    </div>
+  </footer>
+
+  <!-- NIGHTLY AUTO-SYNC MODAL -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <strong style="font-size:0.98rem;">Refresh &amp; Nightly Auto-Sync</strong>
+        <button id="closeSyncBtn" class="btn-secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-sec">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span class="sec-label">1. Remote Nightly JSON Feed</span>
+            <span id="syncStatusText" class="mono" style="font-size:0.72rem;color:var(--pos);">Snapshot: 27 Dec 2026</span>
+          </div>
+          <p class="modal-p">Point to a hosted <code class="mono">newscan-data.json</code> URL for nightly refreshes.</p>
+          <input id="remoteUrlInput" class="url-input" type="url" placeholder="https://yourusername.github.io/scanner/newscan-data.json" />
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-secondary);cursor:pointer;">
+              <input id="autoSyncCheck" type="checkbox" />
+              <span>Auto-sync on page load</span>
+            </label>
+            <button id="syncNowBtn" class="btn-primary">Sync Now</button>
+          </div>
+        </div>
+
+        <div class="modal-sec">
+          <span class="sec-label">2. Export / Upload Local JSON Snapshot</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportJsonBtn" class="btn-secondary">Export Current JSON</button>
+            <label class="btn-secondary" style="cursor:pointer;">
+              Upload JSON
+              <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-sec">
+          <span class="sec-label">3. GitHub Actions Nightly Refresh · 9:30 PM IST</span>
+          <p class="modal-p">The scheduled job lives in <code class="mono">.github/workflows/nightly.yml</code>. It refreshes the StockScans snapshot and preserves each stock's first-seen date. Automated refresh requires a supported StockScans OAuth bearer or refresh credential saved as GitHub Actions secrets.</p>
+          <p class="modal-p"><a class="ss-link" href="https://github.com/chandanshrm175-netizen/Scanner-for-Chandan-Sharma/actions" target="_blank" rel="noopener noreferrer">Open refresh history in GitHub Actions ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SILENT AUTO-DAILY THEME (Sun=0 .. Sat=6, ZERO USER CONTROLS)
+    // =========================================================================
+    const DAILY_THEMES = ["obsidian", "midnight", "graphite", "ivory", "pine", "swiss", "burgundy"];
+    const DAILY_WALLPAPER_PATHS = [
+      "M0 570 C180 490 260 630 430 530 S730 430 900 510 1160 610 1600 410",
+      "M0 250 C220 170 300 370 520 290 S860 110 1080 230 1370 330 1600 150",
+      "M0 620 L230 520 420 560 620 350 830 420 1040 230 1250 300 1600 90",
+      "M0 450 C240 450 260 190 520 190 S800 520 1030 520 1320 240 1600 240",
+      "M0 600 C200 520 340 280 570 330 S840 650 1080 480 1350 180 1600 270",
+      "M0 200 C220 360 400 80 630 220 S910 500 1120 340 1390 50 1600 200",
+      "M0 520 C170 320 350 320 520 500 S850 700 1060 430 1370 160 1600 360"
+    ];
+    let appliedWallpaperDate = "";
+    function applyDailyThemeAndWallpaper() {
+      const now = new Date();
+      const dateKey = now.getFullYear() + "-" + now.getMonth() + "-" + now.getDate();
+      if (dateKey === appliedWallpaperDate) return;
+      appliedWallpaperDate = dateKey;
+      const day = now.getDay();
+      document.documentElement.setAttribute("data-theme", DAILY_THEMES[day]);
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset=".52" stop-color="#2563eb"/><stop offset="1" stop-color="#0f172a"/></linearGradient><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="1600" height="900" fill="url(#g)"/><rect width="1600" height="900" fill="url(#grid)"/><path d="' + DAILY_WALLPAPER_PATHS[day] + '" fill="none" stroke="#dbeafe" stroke-opacity=".72" stroke-width="5"/><path d="' + DAILY_WALLPAPER_PATHS[day] + '" transform="translate(0 54)" fill="none" stroke="#ffffff" stroke-opacity=".23" stroke-width="2"/><g fill="#ffffff" fill-opacity=".17"><circle cx="220" cy="220" r="120"/><circle cx="1290" cy="700" r="220"/></g></svg>';
+      document.documentElement.style.setProperty("--daily-wallpaper", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    }
+    applyDailyThemeAndWallpaper();
+    setInterval(applyDailyThemeAndWallpaper, 60000);
+
+    // =========================================================================
+    // 2. SECTION 1 ("1. NEW") — 8 CATEGORIES + COMPLETE Q2/Q3 FY27 SIGNALS
+    // =========================================================================
+    const NEW_CATEGORIES_META = [
+      { id: "new-earnings-power-power", title: "New Earnings Power", subtitle: "A sharp acceleration in quarterly EPS or sales — a new level of earnings.", subfolders: ["Quarterly EPS acceleration", "Revenue growth acceleration", "New PAT / EPS highs"] },
+      { id: "new-earnings-power-runrate", title: "New Earnings Run-Rate", subtitle: "Annual earnings moving onto a higher trajectory, with margin expansion creating a larger profit pool.", subfolders: ["OPM expansion", "Incremental margin leverage", "Sustained profit run-rate"] },
+      { id: "new-products-management-highs", title: "New Products / New Management / New Highs", subtitle: "A fresh catalyst: product, leadership, capacity, addressable market — or price entering new-high territory.", subfolders: ["New product / launch", "New leadership", "Capacity / new market", "Fresh price highs"] },
+      { id: "new-supply-demand-setup", title: "New Supply–Demand Setup", subtitle: "A tighter float or supply constraint meeting rising demand; watch ownership and order / volume signals.", subfolders: ["Buybacks / shrinking float", "Insider and block-deal activity", "Demand / volume imbalance"] },
+      { id: "new-market-leaders", title: "New Market Leaders", subtitle: "Relative-strength leaders within their groups — focus on emerging leaders rather than laggards.", subfolders: ["Relative-strength leaders", "Industry outperformance", "Fresh group leadership"] },
+      { id: "new-institutional-owners", title: "New Institutional Owners", subtitle: "Fresh, higher-quality institutional sponsorship and new funds building positions.", subfolders: ["FII / DII additions", "Institutional entry", "New fund ownership"] },
+      { id: "new-market-trend", title: "New Market Trend", subtitle: "The broader market and leading sectors turning into a new uptrend.", subfolders: ["Sector leadership", "Market breadth", "Index trend"] }
+    ];
+
+    const CAT_TITLE_MAP = Object.fromEntries(NEW_CATEGORIES_META.map(c => [c.id, c.title]));
+
+    const NEW_SIGNALS_DATA = [
+      // --- TV INTERVIEWS (28) ---
+      { name: "Hitachi Energy India", ticker: "POWERINDIA", sector: "Capital Goods", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-26", cats: ["new-products-management-highs","new-earnings-power-runrate","new-supply-demand-setup"], catalyst: "₹4,000 Cr capex underway, Karjan 30,000 MVA plant by mid-2028; ₹33,000 Cr HVDC backlog; double-digit margins achieved, targeting mid-teens; data centers rising to double-digit order share.", link: "https://www.youtube.com/watch?v=M6s1C2NiJU8&t=7" },
+      { name: "Escorts Kubota", ticker: "ESCORTS", sector: "Automobile", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-26", cats: ["new-products-management-highs","new-earnings-power-runrate"], catalyst: "Jewar greenfield plant starting 2027/FY28; 3 price hikes taken, targeting return to double-digit EBITDA in 2–3 quarters; 20–25% of Kubota Europe tractors made in India.", link: "https://www.youtube.com/watch?v=22tKPTBYUMs&t=8" },
+      { name: "Ujin Pharma", ticker: "UJINPHARMA", sector: "Pharmaceuticals", sourceType: "TV Interview", channel: "ET Now Swadesh", date: "2026-12-26", cats: ["new-earnings-power-runrate","new-earnings-power"], catalyst: "FY26 revenue +35% to ₹2,194 Cr, volumes +85%; EBIT margin rose from 2% to 3.3%, manufacturing shift targeting 8–10% EBITDA.", link: "https://www.youtube.com/watch?v=EOiLpXsf4oc&t=0" },
+      { name: "Kalpataru Projects", ticker: "KPIL", sector: "Infrastructure", sourceType: "TV Interview", channel: "Business Today", date: "2026-12-24", cats: ["new-supply-demand-setup"], catalyst: "Order book doubled over 3 years; CEO guides high double-digit growth in 2027 across T&D, oil & gas, and railways.", link: "https://www.youtube.com/watch?v=YUgZs3dhXJU&t=0" },
+      { name: "Integris Medtech", ticker: "INTEGRIS", sector: "Healthcare", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-24", cats: ["new-earnings-power","new-supply-demand-setup","new-products-management-highs"], catalyst: "Q2 FY27 profit ₹38 Cr vs ₹8 Cr loss YoY; H1 EBITDA +32%, ₹510 Cr IPO proceeds for debt repayment; evaluating oncology diagnostics M&A.", link: "https://www.youtube.com/watch?v=YGHv71_9YIA&t=0" },
+      { name: "Amagi Media Labs", ticker: "AMAGI", sector: "IT Software", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-24", cats: ["new-earnings-power-runrate","new-earnings-power"], catalyst: "Adjusted EBITDA margin hit 18.7%; >40% incremental revenue drops to EBITDA; tracking 20%+ constant-currency growth.", link: "https://www.youtube.com/watch?v=xO2F1STpXnQ&t=0" },
+      { name: "Walchandnagar Industries", ticker: "WALCHANNAG", sector: "Engineering", sourceType: "TV Interview", channel: "CNBC Awaaz", date: "2026-12-24", cats: ["new-supply-demand-setup","new-products-management-highs"], catalyst: "Long-term debt cut from ₹150 Cr to ₹40 Cr; ₹300–400 Cr equity raise to retire remaining debt; Timken Philadelphia Gear naval partnership; H1 turnover +80%.", link: "https://www.youtube.com/watch?v=dq13xojb_xk&t=0" },
+      { name: "Shaily Engineering", ticker: "SHAILY", sector: "Plastics / MedTech", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-24", cats: ["new-products-management-highs","new-supply-demand-setup"], catalyst: "₹350 Cr Abu Dhabi medical devices plant for 150M injection devices; sold 20M GLP-1 pens in H1 vs 36M FY27 guide; Q2 EBITDA +25% at 31.9% margin.", link: "https://www.youtube.com/watch?v=v441DKdaKLo&t=0" },
+      { name: "Thyrocare Technologies", ticker: "THYROCARE", sector: "Healthcare", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-24", cats: ["new-earnings-power-runrate","new-supply-demand-setup"], catalyst: "Franchisee base scaled to ~13,000 (+3,000/yr); Jaanch specialty segment doubling annually at +5% higher margins; 20% FY27 revenue growth guide.", link: "https://www.youtube.com/watch?v=cbsLfPuUCgw&t=696" },
+      { name: "Horizon Industrial Parks", ticker: "HORIZONIND", sector: "Realty", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-24", cats: ["new-products-management-highs","new-supply-demand-setup"], catalyst: "Acquiring Hiranandani's remaining 20% JV stake for ₹353 Cr; NOI guided from ₹177 Cr to ₹425–450 Cr in 2–3 yrs after deleveraging.", link: "https://www.youtube.com/watch?v=sKcXoRunYpQ&t=0" },
+      { name: "Filatex India", ticker: "FILATEX", sector: "Textiles", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-24", cats: ["new-products-management-highs","new-products-management-highs"], catalyst: "63,000 MTPA Dahej expansion adding ~₹600 Cr topline; Ecosis textile-waste plant commissioning mid-Jan with H&M approved; India-EU FTA gives 4–12% export edge.", link: "https://www.youtube.com/watch?v=XMUFZM-mG38&t=0" },
+      { name: "Manipal Payment Solutions", ticker: "MPIMANIPAL", sector: "Fintech", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-24", cats: ["new-earnings-power-runrate","new-supply-demand-setup"], catalyst: "Exports grew 10x; metal cards carry 15–20% higher EBITDA margin than PVC; confident of beating 30–35% growth guidance.", link: "https://www.youtube.com/watch?v=A89Z0aY2pXE&t=1" },
+      { name: "Swara Baby Products", ticker: "SWARA", sector: "FMCG", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-24", cats: ["new-products-management-highs","new-supply-demand-setup","new-earnings-power"], catalyst: "H1 revenue +46%, PAT +35%; ₹127 Cr IPO debt repayment; ₹555 Cr Indore project adding ₹800–1,000 Cr revenue.", link: "https://www.youtube.com/watch?v=flY2baHA2jo&t=0" },
+      { name: "Knowledge Marine", ticker: "KMEW", sector: "Marine Services", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-24", cats: ["new-supply-demand-setup"], catalyst: "Secured ₹440 Cr Paradip Port dredging LoA at ~45% EBITDA margin; ₹2,300 Cr order book targeting ₹1,000 Cr revenue & ₹250 Cr PAT by FY27.", link: "https://www.youtube.com/watch?v=AX1ogTq9dfc&t=0" },
+      { name: "Aeroflex Industries", ticker: "AEROFLEX", sector: "Engineering", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-23", cats: ["new-earnings-power","new-products-management-highs","new-supply-demand-setup"], catalyst: "Raised FY27 revenue growth guidance to 70%+ (₹725+ Cr) at 23.5–24% EBITDA; expanding liquid-cooling data center capacity to 40,000 units; ₹200 Cr raise makes co net debt free.", link: "https://www.youtube.com/watch?v=M_V23lSn-JA&t=0" },
+      { name: "Gulf Oil Lubricants", ticker: "GULFOILLUB", sector: "Lubricants", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-12-23", cats: ["new-products-management-highs","new-earnings-power-runrate"], catalyst: "70% capacity expansion (140M to 240M L) across Chennai & Silvassa; Tirex EV charger capacity tripling; targeting 14–16% long-term EBITDA margin.", link: "https://www.youtube.com/watch?v=CylIT-3tUws&t=0" },
+      { name: "BlueStone Jewellery", ticker: "BLUESTONE", sector: "Retail", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-23", cats: ["new-earnings-power","new-earnings-power-runrate"], catalyst: "Targeting 49% CAGR through FY30 with 32.9% H1 SSSG and 700 stores; pre-Ind AS EBITDA margin path to 15%.", link: "https://www.youtube.com/watch?v=6zsusmjB2ks&t=620" },
+      { name: "Capri Global Capital", ticker: "CGCL", sector: "Finance", sourceType: "TV Interview", channel: "Zee Business", date: "2026-12-23", cats: ["new-supply-demand-setup"], catalyst: "Raised ₹3,500 Cr QIP to fund AUM scaling from ₹44,000 Cr to ₹1 lakh Cr and 2,000 new branches.", link: "https://www.youtube.com/watch?v=rxcXbe1ijqE&t=10" },
+      { name: "Shyam Metalics", ticker: "SHYAMMETL", sector: "Steel", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-23", cats: ["new-products-management-highs"], catalyst: "₹10,500 Cr spent of ₹18,000 Cr capex plan, ₹7,500 Cr more over 3–4 yrs; advancing 2.3x revenue target by FY31.", link: "https://www.youtube.com/watch?v=RiQ_kitqyiE&t=1" },
+      { name: "Gopal Snacks", ticker: "GOPAL", sector: "FMCG", sourceType: "TV Interview", channel: "ET Now", date: "2026-12-23", cats: ["new-products-management-highs","new-earnings-power-runrate"], catalyst: "Launched high-protein Gen Z snacks at 14–15% EBITDA margin (~2x core); targeting ₹3,000 Cr revenue by FY30 at 20% CAGR.", link: "https://www.youtube.com/watch?v=F05zPrbV3OY&t=0" },
+      { name: "TD Power Systems", ticker: "TDPOWERSYS", sector: "Capital Goods", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-11-30", cats: ["new-earnings-power","new-supply-demand-setup"], catalyst: "Raised FY27 revenue guidance again to ₹2,900–3,000 Cr and FY28 to ₹3,400–3,500 Cr on US AI data center & grid stabilization export surge.", link: "https://www.youtube.com/watch?v=eDkPHwV7R2s&t=0" },
+      { name: "Premier Explosives", ticker: "PREMEXPLN", sector: "Aerospace & Defence", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-11-30", cats: ["new-products-management-highs","new-supply-demand-setup"], catalyst: "RDX plant commissioning Dec 2026; reiterating ₹500–600 Cr FY27 revenue at 18–19% EBITDA margin with ₹200 Cr defence exports.", link: "https://www.youtube.com/watch?v=XWmnUJN7bdk&t=0" },
+      { name: "Quality Power", ticker: "QPOWER", sector: "Capital Goods", sourceType: "TV Interview", channel: "ET Now", date: "2026-11-30", cats: ["new-supply-demand-setup","new-products-management-highs","new-supply-demand-setup"], catalyst: "₹570 Cr QIP for WS Insulators acquisition & working capital; ₹2,000+ Cr order book, factories full for 18 months on HVDC & US FACTS/STATCOM.", link: "https://www.youtube.com/watch?v=a5uLTb4o2D0&t=4" },
+      { name: "Syrma SGS Technology", ticker: "SYRMA", sector: "Electronics", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-11-30", cats: ["new-earnings-power","new-products-management-highs"], catalyst: "Raised growth guidance to 35–45%; PCB line commissioning April targeting ₹800–1,000 Cr revenue at 20%+ ROCE; exports scaling to ₹1,700–1,800 Cr.", link: "https://www.youtube.com/watch?v=vKO9vG6WkfI&t=0" },
+      { name: "Zaggle Prepaid", ticker: "ZAGGLE", sector: "Fintech", sourceType: "TV Interview", channel: "ET Now", date: "2026-11-30", cats: ["new-supply-demand-setup","new-products-management-highs"], catalyst: "Won 5-year Infosys deal; turned cash-flow positive in H1 FY27; promoters buying shares to raise stake from 45% toward 51%.", link: "https://www.youtube.com/watch?v=YiFdJtr4xgw&t=0" },
+      { name: "Stove Kraft", ticker: "STOVEKRAFT", sector: "Consumer Durables", sourceType: "TV Interview", channel: "CNBC-TV18", date: "2026-11-30", cats: ["new-supply-demand-setup","new-supply-demand-setup"], catalyst: "Turning debt-free this year; IKEA business expanding from 1 to 4 lines (₹75–100 Cr FY28 target); induction cooktops 2x YoY.", link: "https://www.youtube.com/watch?v=WZKQC-RucIU&t=0" },
+      { name: "Milky Mist Dairy", ticker: "MILKYMIST", sector: "FMCG", sourceType: "TV Interview", channel: "ET Now", date: "2026-11-30", cats: ["new-earnings-power"], catalyst: "On track for 40% FY27 revenue growth to ₹4,340 Cr; high-protein dairy volumes surging 55–60% YoY.", link: "https://www.youtube.com/watch?v=8wgZ_-sex04&t=0" },
+      { name: "PDS Ltd", ticker: "PDSL", sector: "Textiles", sourceType: "TV Interview", channel: "ET Now", date: "2026-11-30", cats: ["new-products-management-highs","new-supply-demand-setup"], catalyst: "Bangladesh wage & power disruptions creating sourcing shift to India; order book +15% YoY serving 7 of top 10 US retailers.", link: "https://www.youtube.com/watch?v=iQ8BDIK22s4&t=0" },
+
+      // --- EXCHANGE FILINGS (13) ---
+      { name: "Vinati Organics", ticker: "VINATIORGA", sector: "Chemicals", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-24", cats: ["new-products-management-highs"], catalyst: "Central Government imposed Anti-Dumping Duty on Para-Tertiary Butyl Phenol (PTBP) imports.", link: "https://assets.stockscans.in/docs/qsoiju6h6g6z7s1kcav8kkqs.pdf#page=5" },
+      { name: "OCCL Ltd", ticker: "OCCLLTD", sector: "Chemicals", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-18", cats: ["new-products-management-highs"], catalyst: "Revised Anti-Dumping Duty notified on Insoluble Sulphur imports from China PR.", link: "https://assets.stockscans.in/docs/amajfvh1tzn6opfmosj653j4.pdf#page=1" },
+      { name: "Chemplast Sanmar", ticker: "CHEMPLASTS", sector: "Chemicals", sourceType: "Exchange Filing", channel: "Postal Ballot", date: "2026-12-24", cats: ["new-products-management-highs"], catalyst: "Suspension PVC spreads recovering to $199/t on Minimum Import Price & China export rebate withdrawal.", link: "https://assets.stockscans.in/docs/xfqz89hnrfpzkdhowfyaqhhu.pdf#page=11" },
+      { name: "Sambhv Steel Tubes", ticker: "SAMBHV", sector: "Steel", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-03", cats: ["new-products-management-highs"], catalyst: "Anti-dumping duties sharply curtailing Chinese stainless steel import volumes.", link: "https://assets.stockscans.in/docs/dg36jmevosa8nof46upkic3s.pdf#page=14" },
+      { name: "RailTel Corp", ticker: "RAILTEL", sector: "Telecom", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-25", cats: ["new-supply-demand-setup"], catalyst: "Secured major domestic order under Reg 30 disclosure.", link: "https://assets.stockscans.in/docs/jfc2z2g0u2zvlr7b3z2xjim5.pdf#page=1" },
+      { name: "Newgen Software", ticker: "NEWGEN", sector: "IT Software", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-25", cats: ["new-supply-demand-setup"], catalyst: "Awarded contract for Loan Origination Solution implementation.", link: "https://assets.stockscans.in/docs/li2qkt5gdcr825vs4lldkiwx.pdf#page=1" },
+      { name: "RMC Switchgears", ticker: "RMCSWITCH", sector: "Capital Goods", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-26", cats: ["new-supply-demand-setup"], catalyst: "Received LOA for electrical products strengthening order book.", link: "https://assets.stockscans.in/docs/hpawau0h16zaa7ne3795oo4o.pdf#page=1" },
+      { name: "LCC Projects", ticker: "LCCPROJECT", sector: "Infrastructure", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-25", cats: ["new-supply-demand-setup"], catalyst: "Received ₹46.97 Cr service order.", link: "https://assets.stockscans.in/docs/es2a5eb18jc17zuyj8f8su8m.pdf#page=1" },
+      { name: "Aditya Birla Sun Life AMC", ticker: "ABSLAMC", sector: "Finance", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-26", cats: ["new-products-management-highs"], catalyst: "Appointed new Senior Management Personnel under Reg 30.", link: "https://assets.stockscans.in/docs/7s0d50abknse3d3bjg2wv2cr.pdf#page=1" },
+      { name: "Shaival Reality", ticker: "SHAIVAL", sector: "Realty", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-26", cats: ["new-products-management-highs"], catalyst: "Board approved appointment of new Executive Directors, CFO & Open Offer IDC.", link: "https://assets.stockscans.in/docs/hithp964awubngorreyxrpqe.pdf#page=2" },
+      { name: "Minda Corporation", ticker: "MINDACORP", sector: "Auto Ancillaries", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-25", cats: ["new-products-management-highs"], catalyst: "Signed MoU / JV agreement disclosed under Reg 30.", link: "https://assets.stockscans.in/docs/49bx0h2htmh3fnzufk7hhxzl.pdf#page=2" },
+      { name: "Om Power Transmission", ticker: "OMPOWER", sector: "Capital Goods", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-26", cats: ["new-products-management-highs"], catalyst: "Acquiring balance equity shares of OPTL Green Energy subsidiary.", link: "https://assets.stockscans.in/docs/zk4flp7tsh7gx9oc7ujgsfuq.pdf#page=1" },
+      { name: "Elgi Rubber", ticker: "ELGIRUBCO", sector: "Auto Ancillaries", sourceType: "Exchange Filing", channel: "Reg 30", date: "2026-12-25", cats: ["new-products-management-highs"], catalyst: "Disclosed strategic acquisition outside main line of business.", link: "https://assets.stockscans.in/docs/jadgvg113n4mtwsrlbv4hzx7.pdf#page=2" },
+
+      // --- QUANT SCANS (16) ---
+      { name: "Swan Defence", ticker: "SWANDEF", sector: "Ship Building", sourceType: "Quant Scan", channel: "Earnings Breakout", date: "2026-12-27", cats: ["new-earnings-power"], catalyst: "Ship Building · MCap ₹13,520 Cr · PAT Growth YoY +103,089% · 1Y Return +94.1%.", link: "" },
+      { name: "Sterlite Technologies", ticker: "STLTECH", sector: "Cables", sourceType: "Quant Scan", channel: "Earnings Breakout", date: "2026-12-27", cats: ["new-earnings-power"], catalyst: "Cables · MCap ₹29,685 Cr · PAT Growth YoY +12,825% · 1Y Return +457%.", link: "" },
+      { name: "Sigma Advanced System", ticker: "SIGMAADV", sector: "Aerospace & Defence", sourceType: "Quant Scan", channel: "Earnings Breakout", date: "2026-12-27", cats: ["new-earnings-power"], catalyst: "Aerospace & Defence · MCap ₹17,990 Cr · PAT Growth YoY +1,486% · 1Y Return +368%.", link: "" },
+      { name: "Welspun Living", ticker: "WELSPUNLIV", sector: "Textiles", sourceType: "Quant Scan", channel: "Earnings Breakout", date: "2026-12-27", cats: ["new-earnings-power"], catalyst: "Textiles · MCap ₹25,215 Cr · PAT Growth YoY +1,042% · 1Y Return +97.7%.", link: "" },
+      { name: "E2E Networks", ticker: "E2E", sector: "IT Software", sourceType: "Quant Scan", channel: "Margin Expansion", date: "2026-12-27", cats: ["new-earnings-power-runrate"], catalyst: "IT Software · MCap ₹8,989 Cr · Latest Qtr OPM 76.6% (expanded >20% YoY) · 1Y Return +110%.", link: "" },
+      { name: "Hindusthan Insulators", ticker: "HIIL", sector: "Capital Goods", sourceType: "Quant Scan", channel: "Margin + Deleverage", date: "2026-12-27", cats: ["new-earnings-power-runrate","new-supply-demand-setup"], catalyst: "Capital Goods · MCap ₹3,449 Cr · OPM 43.6% + Driving Deleverage · 1Y Return +258%.", link: "" },
+      { name: "Acutaas Chemicals", ticker: "ACUTAAS", sector: "Pharmaceuticals", sourceType: "Quant Scan", channel: "Margin Expansion", date: "2026-12-27", cats: ["new-earnings-power-runrate"], catalyst: "Pharma · MCap ₹37,169 Cr · OPM 40.3% · 1Y Return +175%.", link: "" },
+      { name: "Unimech Aerospace", ticker: "UNIMECH", sector: "Aerospace & Defence", sourceType: "Quant Scan", channel: "Margin Expansion", date: "2026-12-27", cats: ["new-earnings-power-runrate"], catalyst: "Aerospace & Defence · MCap ₹10,189 Cr · OPM 39.8% · 1Y Return +115%.", link: "" },
+      { name: "Solar Industries", ticker: "SOLARINDS", sector: "Aerospace & Defence", sourceType: "Quant Scan", channel: "Heavy Capex", date: "2026-12-27", cats: ["new-products-management-highs"], catalyst: "Aerospace & Defence · MCap ₹1,75,913 Cr · Heavy Capex CWIP/FA ≥ 15% · 1Y Return +55.7%.", link: "" },
+      { name: "Laurus Labs", ticker: "LAURUSLABS", sector: "Pharmaceuticals", sourceType: "Quant Scan", channel: "Heavy Capex", date: "2026-12-27", cats: ["new-products-management-highs"], catalyst: "Pharma · MCap ₹1,57,555 Cr · Heavy Capex + 1Y Return +169%.", link: "" },
+      { name: "Apar Industries", ticker: "APARINDS", sector: "Capital Goods", sourceType: "Quant Scan", channel: "Heavy Capex", date: "2026-12-27", cats: ["new-products-management-highs"], catalyst: "Capital Goods · MCap ₹62,645 Cr · Heavy Capex + 1Y Return +72.2%.", link: "" },
+      { name: "Fine Organic", ticker: "FINEORG", sector: "Chemicals", sourceType: "Quant Scan", channel: "Heavy Capex", date: "2026-12-27", cats: ["new-products-management-highs"], catalyst: "Chemicals · MCap ₹22,294 Cr · Heavy Capex + 1Y Return +73.8%.", link: "" },
+      { name: "Jayaswal Neco", ticker: "JAYNECOIND", sector: "Steel", sourceType: "Quant Scan", channel: "Driving Deleverage", date: "2026-12-27", cats: ["new-supply-demand-setup"], catalyst: "Steel · MCap ₹9,312 Cr · Driving Deleverage · P/E 13.5x.", link: "" },
+      { name: "Nitin Spinners", ticker: "NITINSPIN", sector: "Textiles", sourceType: "Quant Scan", channel: "Driving Deleverage", date: "2026-12-27", cats: ["new-supply-demand-setup"], catalyst: "Textiles · MCap ₹4,140 Cr · Driving Deleverage · 1Y Return +131%.", link: "" },
+      { name: "Sportking India", ticker: "SPORTKING", sector: "Textiles", sourceType: "Quant Scan", channel: "Driving Deleverage", date: "2026-12-27", cats: ["new-supply-demand-setup"], catalyst: "Textiles · MCap ₹2,879 Cr · Driving Deleverage · 1Y Return +152%.", link: "" },
+      { name: "GE Power India", ticker: "GVPIL", sector: "Infrastructure", sourceType: "Quant Scan", channel: "Driving Deleverage", date: "2026-12-27", cats: ["new-supply-demand-setup"], catalyst: "Infra · MCap ₹3,339 Cr · Driving Deleverage · 1Y Return +53.7%.", link: "" }
+    ];
+
+    // =========================================================================
+    // 3. SECTION 2 ("2. EARLY STAGE 2") — 66 ACTIVE + 30 Q2/Q3 EXITED
+    // =========================================================================
+    const ES2_ACTIVE_RAW = [
+      ["IOC", "Indian Oil Corporation Ltd", "Refineries", 207144, 16, "11 Dec 2026", "es2", "₹90,000 Cr refinery & pipeline expansions to 98 MMTPA commissioning Dec 2026; Paradip PX-PTA complex & 31 GW renewables."],
+      ["BANKBARODA", "Bank of Baroda", "Banks", 152297, 23, "04 Dec 2026", "es2", "FY27 credit growth guidance raised twice to 13–15%; $8.08B FCNR-B liquidity & ₹60,000 Cr corporate pipeline."],
+      ["CIPLA", "Cipla Ltd", "Pharmaceuticals", 124141, 23, "04 Dec 2026", "es2", "AB-rated generic Ventolin & Advair DPI US launches; $1B NA run-rate target; Yurpeak GLP-1 scaling in India."],
+      ["HINDPETRO", "Hindustan Petroleum Corp Ltd", "Refineries", 83666, 1, "27 Dec 2026", "es2", "9 MMTPA Barmer refinery ramping to full capacity ($20+ GRM); Vizag LC-Max residue upgradation & ₹1,000 Cr Samriddhi 2.0."],
+      ["INDUSINDBK", "IndusInd Bank Ltd", "Banks", 79099, 9, "18 Dec 2026", "es2", "3-year ROA restoration to 1% FY27 exit; MFI returning to growth (+8% QoQ) with 99.2% collection efficiency."],
+      ["ASTERDM", "Aster DM Quality Care Ltd", "Healthcare", 76276, 23, "04 Dec 2026", "es2", "Merger synergy ramp to ₹200 Cr; 4,230 beds expansion to 15,000+; Q2 EBITDA margin hit 24%."],
+      ["ABBOTINDIA", "Abbott India Ltd", "Pharmaceuticals", 57161, 1, "27 Dec 2026", "es2", "Semaglutide (Extensior) India commercialization with Novo Nordisk; Vonoprazan PCAB launch & GI portfolio (+15.9%)."],
+      ["BALKRISIND", "Balkrishna Industries Ltd", "Tyres", 43831, 16, "11 Dec 2026", "best", "Pirelli premium PCR offtake pact at Bhuj; OHT capacity rising to 425,000 MTPA; Vision 2030 ₹23,000 Cr target."],
+      ["NH", "Narayana Hrudayalaya Ltd", "Healthcare", 40202, 23, "04 Dec 2026", "best", "₹3,000 Cr India bed pipeline (+1,500 beds FY27–29); India EBITDA margin hit 26.8%; UK Practice Plus private-pay shift."],
+      ["ENDURANCE", "Endurance Technologies Ltd", "Auto Ancillaries", 40183, 4, "23 Dec 2026", "best", "ABS capacity doubling to 15L units; Mindewadi EV battery packs (₹300–600 Cr) & AURIC Shendra ₹513 Cr order book."],
+      ["DELHIVERY", "Delhivery Ltd", "Logistics", 34437, 9, "18 Dec 2026", "best", "Express parcel +32% YoY (record 32.5 Cr shipments); PTL EBITDA margin climbing toward 15–15.5%; Delhivery Local >₹200 Cr ARR."],
+      ["BLUESTARCO", "Blue Star Ltd", "Consumer Durables", 33207, 23, "04 Dec 2026", "best", "30% share in data centre MEP (₹4,000 Cr FY27 bookings); Room AC share pushing 15%; $100M+ US/EU heat pump exports."],
+      ["KIMS", "Krishna Institute of Medical Sciences", "Healthcare", 31349, 16, "11 Dec 2026", "best", "800-bed Kondapur hospital ramping to ₹1,200 Cr; Bengaluru & Maharashtra clusters turning EBITDA positive; ₹1,500 Cr QIP deleveraging."],
+      ["CENTRALBK", "Central Bank of India", "Banks", 28847, 9, "18 Dec 2026", "best", "RAM credit +21% YoY (68% of book); Retail crossed ₹1L Cr; GIFT City overseas branch & ₹600–800 Cr annual tax savings."],
+      ["APOLLOTYRE", "Apollo Tyres Ltd", "Tyres", 27976, 4, "23 Dec 2026", "both", "₹5,800 Cr AP plant expansion (+50% PCR, +80% TBR); Enschede closure shifting output to Hungary for high-teens EU margins."],
+      ["MSUMI", "Motherson Sumi Wiring India", "Auto Ancillaries", 27913, 16, "11 Dec 2026", "best", "Three greenfield plants at optimal utilization driving +47% Q2 sales; EV harness share rose from 4% to 10%."],
+      ["COHANCE", "Cohance Lifesciences Ltd", "Pharmaceuticals", 23001, 23, "04 Dec 2026", "both", "Destocked commercial molecule restocking orders; 4 Phase-3 commercial CDMO conversions & NJ Bio ADC expansion."],
+      ["EIHOTEL", "EIH Ltd", "Hotels and Restaurants", 21744, 23, "04 Dec 2026", "best", "24 managed hotels (1,893 keys) & 1,099 owned keys pipeline; debt-free ARR-led luxury cycle; Hebbal mixed-use project."],
+      ["CHALET", "Chalet Hotels Ltd", "Hotels and Restaurants", 20293, 23, "04 Dec 2026", "both", "380-key Taj Delhi Airport & 0.9 msf Cignus II Powai tower launching; Koramangala Phase 2 handovers in Q3 FY27."],
+      ["POLYMED", "Poly Medicure Ltd", "Healthcare", 19971, 4, "23 Dec 2026", "both", "PolyMed 3.0 doubling revenue by FY30; indigenous cardiology IVL/DEB launches; renal anti-dumping & single-use mandate."],
+      ["JUBLPHARMA", "Jubilant Pharmova Ltd", "Pharmaceuticals", 18689, 93, "25 Sep 2026", "both", "Spokane Line 3 USFDA approval ($60–80M FY27) & Line 4 qualified; 6 radiopharma launches ($515M TAM) & PET network 3→9 sites."],
+      ["SYNGENE", "Syngene International Ltd", "Pharmaceuticals", 18068, 9, "18 Dec 2026", "both", "BMS partnership extended to 2035; Baltimore Bayview biologics site won first big-pharma contract; Zoetis volumes returning Q4."],
+      ["DEEPAKFERT", "Deepak Fertilisers", "Chemicals", 16888, 16, "11 Dec 2026", "best", "Gopalpur TAN (376 KTPA) & Dahej nitric acid (98% complete) starting Q4 FY27; Equinor LNG saving ~₹300 Cr/yr."],
+      ["KFINTECH", "KFin Technologies Ltd", "Financial Services", 16674, 16, "11 Dec 2026", "best", "Ascent Singapore acquisition lifting international AAUM +390%; GIFT City 20-yr tax holiday; AI-native FinEx margin lift to 40%."],
+      ["PGEL", "PG Electroplast Ltd", "Consumer Durables", 15465, 16, "11 Dec 2026", "best", "FY27 RAC crossing ₹4,000 Cr; Supa rotary compressor backward integration; Sri City refrigerator entry & ₹70–110 Cr PLI."],
+      ["ANURAS", "Anupam Rasayan India Ltd", "Chemicals", 15157, 23, "04 Dec 2026", "best", "Bliss GVS & Jayhawk US CDMO acquisitions tripling revenue run-rate to ₹4,800–5,000 Cr; ₹17,496 Cr LOI book & battery chemicals."],
+      ["PARADEEP", "Paradeep Phosphates Ltd", "Fertilizers", 15050, 4, "23 Dec 2026", "best", "₹4,000–4,700 Cr capex lifting capacity to 5 MMTPA; captive phosphoric acid saving $150/t; MCFL merger synergies."],
+      ["CEATLTD", "CEAT Ltd", "Tyres", 14270, 9, "18 Dec 2026", "best", "CAMSO integration ($10M/mo) nearing EBITDA positive; ₹2,519 Cr 2W & Chennai PCUV expansion; 13% price hikes flowing Q3."],
+      ["DOMS", "DOMS Industries Ltd", "Printing and Stationery", 13578, 4, "23 Dec 2026", "best", "Umbergaon 50-acre greenfield commissioning Q3; Reynolds perpetual acquisition relaunch; Seven SpA backpack JV."],
+      ["SKFINDUS", "SKF India (Industrial) Ltd", "Bearings", 13507, 9, "18 Dec 2026", "best", "Doubling industrial business in 5 yrs; ₹653.5 Cr Pune 'Factory of Future'; Wind OE at record 16% share & Heavy Industries +30%."],
+      ["ZENSARTECH", "Zensar Technologies Ltd", "IT Software", 12501, 23, "04 Dec 2026", "best", "$210M 5.5-yr AI-led BFSI mega deal ramping Q3–Q4; AI-influenced bookings hit 36% ($332M); evaluating $150–200M M&A."],
+      ["TRIDENT", "Trident Ltd", "Textiles", 12465, 4, "23 Dec 2026", "best", "₹1,500 Cr FY27 EBITDA target (vs ₹869 Cr); ₹4,500 Cr Punjab & MP capex; India-UK FTA zero-tariff tailwind & 41% net debt cut."],
+      ["SIGNATURE", "SignatureGlobal India Ltd", "Realty", 11464, 9, "18 Dec 2026", "best", "FY27 ₹15,000 Cr launches & ₹10,000 Cr pre-sales at 35% EBITDA; Tonino Lamborghini Sector 71 & RMZ ₹14,000–16,000 Cr JV."],
+      ["TIMETECHNO", "Time Technoplast Ltd", "Plastic Products", 10084, 16, "11 Dec 2026", "both", "Composite CNG cascades (+28.6%) targeting ₹2,500 Cr; automated Morai plant; PESO approval for Type-IV hydrogen cylinders."],
+      ["TSFINV", "Tsf Investments Ltd", "Finance", 9997, 93, "25 Sep 2026", "both", "Axles India & Forge 2000 acquisitions transforming holdco into operating industrial group (₹211 Cr Q3 mfg rev > full FY24)."],
+      ["PGHL", "Procter & Gamble Health Ltd", "Pharmaceuticals", 9586, 4, "23 Dec 2026", "best", "Neurobion (+20%) topical cream & Livogen Iron Gummies (#1 Amazon) launches; +30,000 extra-urban pharmacies; ₹35 Cr savings."],
+      ["BECTORFOOD", "Mrs Bectors Food", "FMCG", 7035, 16, "11 Dec 2026", "both", "Khopoli West & Kolkata East bakery plants commissioned; quick commerce +58% YoY (22% B2C); US tariff cut boosting exports."],
+      ["GOKEX", "Gokaldas Exports Ltd", "Readymade Garments", 6847, 9, "18 Dec 2026", "best", "BTPL merger (₹1,200 Cr capacity + ₹600 Cr tax shield) closing Q3; India capacity rising to ₹4,000 Cr; UK/EU FTA & AGOA extension."],
+      ["THOMASCOOK", "Thomas Cook (India) Ltd", "Miscellaneous", 5643, 23, "04 Dec 2026", "best", "Sterling Holiday Resorts demerger & separate listing (Q1 FY28); Blinkit/Muthoot forex push; DEI turnaround."],
+      ["CHEMPLASTS", "Chemplast Sanmar Ltd", "Chemicals", 5495, 23, "04 Dec 2026", "both", "R32 refrigerant upsized to 20 KT (~₹600 Cr rev); CMCD Phase 3 commissioned; PVC spreads recovered to $199/t on trade measures."],
+      ["INDIGOPNTS", "Indigo Paints Ltd", "Paints and Varnish", 5128, 9, "18 Dec 2026", "best", "90,000 KLPA Jodhpur plant starting Dec 2026 closing capex cycle (FCF inflection); record Oct sales & 2-pack PU wood coatings launch."],
+      ["SUNTECK", "Sunteck Realty Ltd", "Realty", 5122, 4, "23 Dec 2026", "best", "25–30% FY27 pre-sales guide; 7 H2 launches (₹7,000 Cr pipeline) + ₹8,000 Cr Borivali West & Nepean Sea Rd Emaance."],
+      ["IDEAFORGE", "Ideaforge Technology Ltd", "Aerospace and Defence", 4534, 23, "04 Dec 2026", "both", "₹20,000 Cr fast-track & ₹2.12L Cr DAC UAV procurement; ZOLT hybrid & combat UCAV trials; ₹151 Cr TDB funding for YETI."],
+      ["SHOPERSTOP", "Shoppers Stop Ltd", "Retail", 4529, 4, "23 Dec 2026", "both", "FY27 store target raised to 12; SS Beauty +59% YoY; premium brands hit record 73% mix; INTUNE losses halving to FY28 profit."],
+      ["TEXRAIL", "Texmaco Rail & Engineering", "Capital Goods", 4518, 16, "11 Dec 2026", "best", "₹9,983 Cr order book (54% export); ₹4,100 Cr South Africa wagon + ₹1,282 Cr loco LOAs; Kavach signalling & Vision 2030 ₹10,000 Cr."],
+      ["GRANDOAK", "Grand Oak Canyons Distillery", "Finance", 3830, 4, "23 Dec 2026", "both", "Strategic pivot from NBFC to pure-play distillery; ₹850 Cr loan-to-equity conversion deleveraging balance sheet; new 5-yr MD."],
+      ["COCKERILL", "John Cockerill India Ltd", "Capital Goods", 3660, 9, "18 Dec 2026", "best", "Order book nearly doubled to ₹2,328 Cr (JSW electrical steel); EUR 1B 2030 target with EBITDA 3%→10%+; 1:1 bonus & NSE listing."],
+      ["CARRARO", "Carraro India Ltd", "Auto Ancillaries", 3637, 9, "18 Dec 2026", "both", "4WD tractor share jumping post-GST cut (55–60% non-captive share); ₹300 Cr TBH axle ramp; FY30 revenue target ₹3,500–4,000 Cr."],
+      ["KITEX", "Kitex Garments Ltd", "Readymade Garments", 3347, 4, "23 Dec 2026", "best", "Telangana Phase I commercial production (₹5,000 Cr full potential); Little Star India launch (₹1,000 Cr target); US tariff edge."],
+      ["XPROINDIA", "XPRO India Ltd", "Packaging", 3193, 4, "23 Dec 2026", "both", "Barjora Line 2 doubled dielectric film capacity to 8,000 MT (EBITDA+ Sep '26); UAE Line 3 commissioning; ultra-thin 3µm mix upgrade."],
+      ["GSPCROP", "GSP Crop Science Ltd", "Agro Chemicals", 2517, 16, "11 Dec 2026", "both", "Patented mix rising from 20% to 40–50% (+20–25% GM premium); Saykha backward integration; Brazil subsidiary scaling."],
+      ["INDOCO", "Indoco Remedies Ltd", "Pharmaceuticals", 2312, 1, "27 Dec 2026", "es2", "US generics jumping 62–77% toward ₹300 Cr; Goa Plant II sterile lines restarted; ₹64 Cr Andheri land sale funding debt cut."],
+      ["PENIND", "Pennar Industries Ltd", "Steel", 2262, 4, "23 Dec 2026", "best", "₹10,000 Cr FY30 revenue ambition (25% CAGR, 20%+ ROCE); India PEB backlog >₹1,000 Cr; US Ascent/data-center backlog $93.1M."],
+      ["GEOJITFSL", "Geojit Financial Services", "Stock Brokers", 2055, 16, "11 Dec 2026", "best", "Recurring AUM doubled to ₹26,737 Cr (40% recurring income); Private Wealth scaling to ₹20,000 Cr + DIFC Dubai HNI launch."],
+      ["MIIL", "Meghna Infracon Infra", "Realty", 1701, 9, "18 Dec 2026", "best", "Pipeline doubling to ₹4,200+ Cr GDV; ₹273 Cr Thane IT Park & ₹283.5 Cr Bandra West launches; Rivaan completion Dec 2026."],
+      ["TINNARUBR", "Tinna Rubber & Infra", "Plantation & Recycling", 1700, 9, "18 Dec 2026", "both", "Vision 2029 ₹1,000 Cr revenue (25%+ CAGR, 30%+ ROCE); ₹250 Cr AP integrated recycling complex; Varale TPO/rCB commercialized."],
+      ["IVALUE", "Ivalue Infosolutions Ltd", "IT Hardware", 1676, 4, "23 Dec 2026", "both", "AI/GPU data center infra +180% YoY with hyperscaler win; ₹300+ Cr Google Cloud book; ₹6,900 Cr funnel & DPDP cybersecurity."],
+      ["FRONTSP", "Frontier Springs Ltd", "Auto Ancillaries", 1662, 16, "11 Dec 2026", "best", "FY27 revenue guide ₹450 Cr (+40% YoY); air springs ramping to 250 sets/mo; RDSO-approved FIBA commercialization."],
+      ["BAJAJHCARE", "Bajaj Healthcare Ltd", "Pharmaceuticals", 1585, 4, "23 Dec 2026", "both", "250 kg/yr peptide plant completing Mar 2027 (₹200–300 Cr peak); GenRx NCLT acquisition; 30-API UK/EU CDMO contract."],
+      ["PNBGILTS", "PNB Gilts Ltd", "Finance", 1550, 9, "18 Dec 2026", "both", "RBI rate-cut & 100 bps CRR liquidity tailwind lifting G-Sec MTM gains; borrowing limit raised to ₹30,000 Cr; FPI bond-index flows."],
+      ["JAGRAN", "Jagran Prakashan Ltd", "Media & Print", 1379, 16, "11 Dec 2026", "both", "Radio business turned EBITDA positive; Outdoor & Events +11% YoY; easing newsprint costs & ₹218 Cr dividend payout."],
+      ["DCW", "DCW Ltd", "Petrochemicals", 1344, 9, "18 Dec 2026", "best", "Full 50,000 TPA CPVC ramp (+32% YoY Specialty rev); ₹250 Cr SIOP 50% capacity expansion (35–40% margins); Japan Rutile mix."],
+      ["QUICKHEAL", "Quick Heal Technologies", "IT Software", 1333, 4, "23 Dec 2026", "best", "Seqrite DPDP Data Privacy platform onboarding large BFSI clients; ₹64.25 Cr NFSU govt deal; AntiFraud.AI category launch."],
+      ["SKMEGGPROD", "SKM Egg Products Export", "FMCG", 1186, 9, "18 Dec 2026", "best", "₹403 Cr EC poultry (20L→40L birds) & ₹180 Cr powder expansion; South Korea entry & SKM Universal domestic branded eggs."],
+      ["JINDALPHOT", "Jindal Photo Ltd", "Finance", 1140, 4, "23 Dec 2026", "es2", "Promoter voluntary delisting offer (reverse book building); JIPTL demerger unlocking 9.89 Cr power shares; ₹74 Cr MCCL claim."],
+      ["JYOTIRES", "Jyoti Resins and Adhesives", "Chemicals", 1092, 16, "11 Dec 2026", "best", "Santej plant expanded to 3,500 TPM (₹600–700 Cr rev capacity) in Oct '26; FY28 ₹500 Cr guide; NSE Main Board listing."]
+    ];
+
+    const ES2_DELETED_RAW = [
+      ["HINDUNILVR", "Hindustan Unilever", "FMCG", 514326, 2, "Exited 27 Dec", "es2", "Lost 1W relative strength vs Nifty 500; brief defensive bounce faded."],
+      ["ITC", "ITC Ltd", "FMCG", 380877, 2, "Exited 27 Dec", "es2", "Failed to hold 1W Nifty 500 outperformance threshold."],
+      ["TATACONSUM", "Tata Consumer Products", "FMCG", 114777, 13, "Exited 27 Dec", "es2", "Lost 1W relative strength vs Nifty 500 after 13-day active run."],
+      ["COROMANDEL", "Coromandel International", "Fertilizers", 61286, 2, "Exited 27 Dec", "es2", "Lost 1W relative strength vs Nifty 500."],
+      ["HDFCBANK", "HDFC Bank", "Banks", 1352802, 14, "Exited 23 Dec", "es2", "Exited Early Stage 2 window (>5 weeks post 10W/30W crossover); transitioned into mature Stage 2."],
+      ["LT", "Larsen & Toubro", "Infra", 595056, 19, "Exited 23 Dec", "es2", "Aged out of 2–5 week Golden Cross window after sustained Stage 2 advance."],
+      ["POWERINDIA", "Hitachi Energy India", "Capital Goods", 142632, 18, "Exited 23 Dec", "es2", "Graduated into full Stage 2 momentum (>5 weeks post Golden Cross)."],
+      ["HDFCAMC", "HDFC AMC", "Finance", 115899, 14, "Exited 23 Dec", "es2", "Exited Early Stage 2 window after strong Q2–Q3 asset management advance."],
+      ["MAXHEALTH", "Max Healthcare", "Healthcare", 111286, 16, "Exited 23 Dec", "es2", "Aged out of Early Stage 2 window after strong hospital sector advance."],
+      ["GVT&D", "GE Vernova T&D", "Capital Goods", 108487, 17, "Exited 23 Dec", "es2", "Graduated from Early Stage 2 into extended Stage 2 trend."],
+      ["UNITDSPR", "United Spirits", "Alcoholic Beverages", 104375, 11, "Exited 23 Dec", "es2", "Pulled back below 10W VSTOP after Q3 festive consolidation."],
+      ["ITCHOTELS", "ITC Hotels", "Hotels", 41654, 7, "Exited 23 Dec", "best", "Dropped from Best Early Stage 2 on 10W VSTOP pullback."],
+      ["FORCEMOT", "Force Motors", "Automobile", 33343, 7, "Exited 23 Dec", "best", "Aged out of 2–5 week Golden Cross window after strong rally."],
+      ["LICHSGFIN", "LIC Housing Finance", "Finance", 31348, 7, "Exited 23 Dec", "best", "Dropped below VSTOP 10W support."],
+      ["CDSL", "CDSL", "Financial Services", 29601, 7, "Exited 23 Dec", "best", "Exited on capital-market consolidation."],
+      ["AFFLE", "Affle 3i", "IT Software", 20792, 7, "Exited 23 Dec", "best", "Dropped below 10W VSTOP on ad-tech digestion."],
+      ["CHOICEIN", "Choice International", "Finance", 17450, 9, "Exited 23 Dec", "best", "Exited on short-term relative strength moderation."],
+      ["J&KBANK", "J&K Bank", "Banks", 15487, 8, "Exited 23 Dec", "best", "Pulled back below 10W VSTOP support."],
+      ["BANCOINDIA", "Banco Products", "Auto Ancillaries", 10340, 10, "Exited 23 Dec", "best", "Aged out of Early Stage 2 window after Q3 auto-ancillary run."],
+      ["JLHL", "Jupiter Life Line", "Healthcare", 9982, 7, "Exited 23 Dec", "best", "Exited Best Early Stage 2 on short-term VSTOP breach."],
+      ["LEMONTREE", "Lemon Tree Hotels", "Hotels", 9727, 7, "Exited 23 Dec", "best", "Dropped below 10W VSTOP after 7-day active streak."],
+      ["BALUFORGE", "Balu Forge", "Castings & Forgings", 6181, 7, "Exited 23 Dec", "best", "Exited on short-term consolidation below VSTOP."],
+      ["AGIIL", "AGI Infra", "Realty", 5129, 9, "Exited 23 Dec", "best", "Lost 1W relative strength vs Nifty 500."],
+      ["HUBTOWN", "Hubtown", "Realty", 4720, 8, "Exited 23 Dec", "best", "Pulled back below 10W VSTOP support."],
+      ["HAWKINCOOK", "Hawkins Cookers", "Consumer Durables", 4400, 11, "Exited 23 Dec", "best", "Exited Early Stage 2 on consumer durables consolidation."],
+      ["KESAR", "Kesar India", "Realty", 4081, 7, "Exited 23 Dec", "best", "Dropped below VSTOP 10W."],
+      ["ARVSMART", "Arvind SmartSpaces", "Realty", 3033, 9, "Exited 23 Dec", "best", "Exited on realty sector digestion."],
+      ["AJMERA", "Ajmera Realty", "Realty", 2687, 8, "Exited 23 Dec", "best", "Dropped below 10W VSTOP support."],
+      ["ZENTEC", "Zen Technologies", "Aerospace & Defence", 18003, 14, "Exited 18 Dec", "best", "Exited cohort on defence order-timing consolidation."],
+      ["TRENT", "Trent Ltd", "Retail", 178862, 12, "Exited 11 Dec", "es2", "Pulled back below 10W VSTOP after steep Q2 valuation re-rating."]
+    ];
+
+    function hydrateEs2(raw, isDeleted = false) {
+      return raw.map(r => ({
+        ticker: r[0], name: r[1], sector: r[2], mcap: r[3],
+        days: r[4], dateLabel: r[5], group: r[6], trigger: r[7],
+        isDeleted, isNew: !isDeleted && r[4] <= 4
+      }));
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const STORE = {
+      FS: "chandan_scanner_fs_v2",
+      URL: "chandan_scanner_url",
+      AUTO_SYNC: "chandan_scanner_auto_sync"
+    };
+
+    const state = {
+      asOf: "27 Dec 2026",
+      section: "new", // Default active tab: 1. New
+      newSignals: NEW_SIGNALS_DATA,
+      es2Active: hydrateEs2(ES2_ACTIVE_RAW, false),
+      es2Deleted: hydrateEs2(ES2_DELETED_RAW, true),
+
+      // 1. New Controls
+      newMode: "buckets",   // "buckets" | "feed"
+      newCatId: null,
+      newSource: "ALL",     // "ALL" | "TV Interview" | "Quant Scan" | "Exchange Filing"
+      newSearch: "",
+
+      // 2. Early Stage 2 Controls
+      es2List: "all",       // "all" | "new" | "deleted" | "es2" | "best"
+      es2Search: "",
+      es2Sector: "ALL",
+      es2SortKey: "mcap",
+      es2SortDir: "desc",
+      es2PageSize: 100,
+      es2Page: 1,
+
+      // Preferences
+      fontSize: Number(localStorage.getItem(STORE.FS) || 14.5),
+      remoteUrl: localStorage.getItem(STORE.URL) || "./newscan-data.json",
+      autoSync: localStorage.getItem(STORE.AUTO_SYNC) !== "false"
+    };
+
+    // =========================================================================
+    // 5. SAFE HELPERS
+    // =========================================================================
+    const safeStr = (v) => (v === null || v === undefined) ? "" : String(v);
+    const esc = (s) => safeStr(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const fmtMcap = (n) => Number(n || 0).toLocaleString("en-IN");
+
+    function toast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const div = document.createElement("div");
+      div.className = "toast";
+      div.textContent = msg;
+      wrap.appendChild(div);
+      setTimeout(() => { div.style.opacity = "0"; div.style.transition = "opacity 0.2s"; setTimeout(() => div.remove(), 220); }, 3000);
+    }
+
+    function applyFontSize(px) {
+      state.fontSize = px;
+      document.documentElement.style.setProperty("--root-fs", px + "px");
+      localStorage.setItem(STORE.FS, String(px));
+      document.querySelectorAll(".font-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.fs) === px));
+    }
+
+    // =========================================================================
+    // 6. RENDER ORCHESTRATOR
+    // =========================================================================
+    function updateHeaderBadges() {
+      document.getElementById("badgeNew").textContent = state.newSignals.length;
+      document.getElementById("badgeEs2").textContent = state.es2Active.length;
+      document.getElementById("tabNew").classList.toggle("active", state.section === "new");
+      document.getElementById("tabEs2").classList.toggle("active", state.section === "es2");
+    }
+
+    function render() {
+      updateHeaderBadges();
+      if (state.section === "new") mountNewShell();
+      else mountEs2Shell();
+    }
+
+    // =========================================================================
+    // 7. SECTION 1: "1. NEW" (BUG-FREE PERSISTENT SEARCH + LIVE RESULTS)
+    // =========================================================================
+    function matchesNewSignal(sig, queryLower, requiredCatId = null) {
+      if (!sig) return false;
+      if (state.newSource !== "ALL" && safeStr(sig.sourceType) !== state.newSource) return false;
+      const cats = Array.isArray(sig.cats) ? sig.cats : [];
+      if (requiredCatId && !cats.includes(requiredCatId)) return false;
+      if (!queryLower) return true;
+
+      const catNames = cats.map(id => CAT_TITLE_MAP[id] || id).join(" ");
+      const haystack = [
+        sig.name, sig.ticker, sig.sector, sig.catalyst,
+        sig.sourceType, sig.channel, sig.date, catNames
+      ].map(safeStr).join(" ").toLowerCase();
+
+      return haystack.includes(queryLower);
+    }
+
+    function renderSignalCardHtml(sig) {
+      const src = safeStr(sig.sourceType);
+      const badgeCls = src === "TV Interview" ? "src-iv" : (src === "Quant Scan" ? "src-qs" : "src-fl");
+      const cats = Array.isArray(sig.cats) ? sig.cats : [];
+      const tagsHtml = cats.map(id => `<span class="cat-tag">${esc(CAT_TITLE_MAP[id] || id)}</span>`).join("");
+
+      const linkLabel = src === "TV Interview" ? "Watch Interview ↗" : (src === "Exchange Filing" ? "Open Filing ↗" : "Open Market Scan ↗");
+      const linkHtml = sig.link
+        ? `<a class="ss-link" href="${esc(sig.link)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
+        : `<span class="mono" style="font-size:0.72rem;color:var(--text-muted);">${esc(sig.channel || "StockScans Quant Screen")}</span>`;
+      const ticker = safeStr(sig.ticker);
+      const tickerHtml = ticker && ticker !== "—" ? `<span class="ticker-badge">${esc(ticker)}</span>` : "";
+      const profileHtml = ticker && ticker !== "—"
+        ? `<a class="ss-link" href="https://www.stockscans.in/company/NSE:${encodeURIComponent(ticker)}" target="_blank" rel="noopener noreferrer">StockScans Profile ↗</a>`
+        : "";
+
+      return `
+        <article class="signal-card">
+          <div class="signal-top">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.95rem;">${esc(sig.name)}</strong>
+                ${tickerHtml}
+                <span class="src-badge ${badgeCls}">${esc(src)}${sig.channel ? " · " + esc(sig.channel) : ""}</span>
+              </div>
+              <div style="font-size:0.76rem;color:var(--text-muted);margin-top:3px;">${esc(sig.sector)}</div>
+            </div>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">${esc(sig.date)}</span>
+          </div>
+          <p class="signal-summary">${esc(sig.catalyst)}</p>
+          <div class="signal-tags">${tagsHtml}</div>
+          <div class="signal-footer">
+            ${profileHtml}
+            ${linkHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function mountNewShell() {
+      const root = document.getElementById("appRoot");
+      const sources = [
+        { val: "ALL", label: "All Sources" },
+        { val: "TV Interview", label: "TV Interviews" },
+        { val: "Quant Scan", label: "Quant Scans" },
+        { val: "Exchange Filing", label: "Exchange Filings" }
+      ];
+
+      root.innerHTML = `
+        <div class="controls-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="pill-strip" id="newSrcPills">
+              ${sources.map(s => `<button class="pill-btn ${state.newSource === s.val ? "active" : ""}" data-src="${s.val}">${s.label}</button>`).join("")}
+            </div>
+            <div class="pill-strip">
+              <button id="newModeBuckets" class="pill-btn ${state.newMode === "buckets" ? "active" : ""}">By Category (8)</button>
+              <button id="newModeFeed" class="pill-btn ${state.newMode === "feed" ? "active" : ""}">All Signals Feed</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="newSearchInput" class="search-input" type="text" value="${esc(state.newSearch)}" placeholder="Search ticker, company, sector, catalyst, or source..." autocomplete="off" />
+              <button id="newClearSearch" class="search-clear ${state.newSearch ? "visible" : ""}" title="Clear search" aria-label="Clear search">×</button>
+            </div>
+          </div>
+        </div>
+        <div id="newResultsMount"></div>
+      `;
+
+      // Bind persistent listeners ONCE (never loses input focus!)
+      const searchInput = document.getElementById("newSearchInput");
+      const clearBtn = document.getElementById("newClearSearch");
+
+      searchInput.addEventListener("input", e => {
+        state.newSearch = safeStr(e.target.value);
+        clearBtn.classList.toggle("visible", state.newSearch.length > 0);
+        renderNewResults();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        state.newSearch = "";
+        searchInput.value = "";
+        clearBtn.classList.remove("visible");
+        searchInput.focus();
+        renderNewResults();
+      });
+
+      document.getElementById("newSrcPills").addEventListener("click", e => {
+        const b = e.target.closest(".pill-btn");
+        if (!b) return;
+        state.newSource = b.dataset.src;
+        document.querySelectorAll("#newSrcPills .pill-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.src === state.newSource));
+        renderNewResults();
+      });
+
+      document.getElementById("newModeBuckets").addEventListener("click", () => {
+        state.newMode = "buckets";
+        document.getElementById("newModeBuckets").classList.add("active");
+        document.getElementById("newModeFeed").classList.remove("active");
+        renderNewResults();
+      });
+
+      document.getElementById("newModeFeed").addEventListener("click", () => {
+        state.newMode = "feed";
+        state.newCatId = null;
+        document.getElementById("newModeFeed").classList.add("active");
+        document.getElementById("newModeBuckets").classList.remove("active");
+        renderNewResults();
+      });
+
+      renderNewResults();
+    }
+
+    function renderNewResults() {
+      const mount = document.getElementById("newResultsMount");
+      if (!mount) return;
+
+      const q = safeStr(state.newSearch).trim().toLowerCase();
+
+      // Mode 1: All Signals Feed
+      if (state.newMode === "feed") {
+        const list = state.newSignals
+          .filter(s => matchesNewSignal(s, q, null))
+          .sort((a, b) => safeStr(b.date).localeCompare(safeStr(a.date)));
+
+        if (!list.length) {
+          mount.innerHTML = renderNewEmptyState();
+          bindNewEmptyReset();
+          return;
+        }
+        mount.innerHTML = `
+          <div class="search-results-banner">
+            <span class="search-results-title">All Signals Feed · ${list.length} Match${list.length === 1 ? "" : "es"}</span>
+          </div>
+          <div class="signals-grid">${list.map(renderSignalCardHtml).join("")}</div>
+        `;
+        return;
+      }
+
+      // Mode 2: Drilled into a specific category
+      if (state.newCatId) {
+        const catMeta = NEW_CATEGORIES_META.find(c => c.id === state.newCatId);
+        const list = state.newSignals
+          .filter(s => matchesNewSignal(s, q, state.newCatId))
+          .sort((a, b) => safeStr(b.date).localeCompare(safeStr(a.date)));
+
+        mount.innerHTML = `
+          <button id="backToCatsBtn" class="back-btn">← Back to 1. New Categories</button>
+          <div class="search-results-banner">
+            <span class="search-results-title">${esc(catMeta ? catMeta.title : "")} · ${list.length} Signal${list.length === 1 ? "" : "s"}</span>
+          </div>
+          ${list.length ? `<div class="signals-grid">${list.map(renderSignalCardHtml).join("")}</div>` : renderNewEmptyState()}
+        `;
+
+        document.getElementById("backToCatsBtn").addEventListener("click", () => {
+          state.newCatId = null;
+          renderNewResults();
+        });
+        if (!list.length) bindNewEmptyReset();
+        return;
+      }
+
+      // Mode 3: By Category (8) Overview + Smart Live Search Results
+      const matchingAll = q
+        ? state.newSignals.filter(s => matchesNewSignal(s, q, null)).sort((a, b) => safeStr(b.date).localeCompare(safeStr(a.date)))
+        : [];
+
+      const categoriesHtml = `
+        <div class="category-list">
+          ${NEW_CATEGORIES_META.map(c => {
+            const items = state.newSignals.filter(s => matchesNewSignal(s, q, c.id));
+            const iv = items.filter(x => x.sourceType === "TV Interview").length;
+            const qs = items.filter(x => x.sourceType === "Quant Scan").length;
+            const fl = items.filter(x => x.sourceType === "Exchange Filing").length;
+            return `
+              <button class="category-row" data-cat="${esc(c.id)}">
+                <div>
+                  <div class="category-title">${esc(c.title)}</div>
+                  <div class="category-sub">${esc(c.subtitle)}</div>
+                  <div class="category-subfolders">${(c.subfolders || []).map(label => '<span class="subfolder-chip">' + esc(label) + '</span>').join("")}</div>
+                </div>
+                <div class="category-right">
+                  <div class="cat-breakdown">
+                    ${iv ? `<span class="src-badge src-iv">${iv} TV</span>` : ""}
+                    ${qs ? `<span class="src-badge src-qs">${qs} Q</span>` : ""}
+                    ${fl ? `<span class="src-badge src-fl">${fl} F</span>` : ""}
+                  </div>
+                  <span class="category-count">${items.length}</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      let liveSearchPanel = "";
+      if (q) {
+        if (matchingAll.length > 0) {
+          liveSearchPanel = `
+            <div style="margin-bottom:18px;">
+              <div class="search-results-banner">
+                <span class="search-results-title">Matching Signals (${matchingAll.length}) for "${esc(state.newSearch.trim())}"</span>
+              </div>
+              <div class="signals-grid">${matchingAll.map(renderSignalCardHtml).join("")}</div>
+            </div>
+            <div class="search-results-banner" style="margin-top:6px;">
+              <span class="search-results-title" style="color:var(--text-secondary);">Category Breakdown</span>
+            </div>
+          `;
+        } else {
+          liveSearchPanel = `<div style="margin-bottom:18px;">${renderNewEmptyState()}</div>`;
+        }
+      }
+
+      mount.innerHTML = liveSearchPanel + categoriesHtml;
+
+      mount.querySelectorAll(".category-row").forEach(row => {
+        row.addEventListener("click", () => {
+          state.newCatId = row.dataset.cat;
+          renderNewResults();
+        });
+      });
+      if (q && matchingAll.length === 0) bindNewEmptyReset();
+    }
+
+    function renderNewEmptyState() {
+      return `
+        <div class="empty-state">
+          <div>No signals match your current search or source filter.</div>
+          <button id="resetNewFiltersBtn" class="btn-secondary">Reset Search &amp; Filters</button>
+        </div>
+      `;
+    }
+
+    function bindNewEmptyReset() {
+      const btn = document.getElementById("resetNewFiltersBtn");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        state.newSearch = "";
+        state.newSource = "ALL";
+        const inp = document.getElementById("newSearchInput");
+        const clr = document.getElementById("newClearSearch");
+        if (inp) inp.value = "";
+        if (clr) clr.classList.remove("visible");
+        document.querySelectorAll("#newSrcPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.src === "ALL"));
+        renderNewResults();
+      });
+    }
+
+    // =========================================================================
+    // 8. SECTION 2: EARLY STAGE 2 (6-COLUMN TABLE + PERSISTENT SEARCH)
+    // =========================================================================
+    function getEs2FilteredList() {
+      let base = [];
+      if (state.es2List === "all") base = state.es2Active;
+      else if (state.es2List === "new") base = state.es2Active.filter(x => x.isNew);
+      else if (state.es2List === "deleted") base = state.es2Deleted;
+      else if (state.es2List === "es2") base = state.es2Active.filter(x => x.group === "es2" || x.group === "both");
+      else if (state.es2List === "best") base = state.es2Active.filter(x => x.group === "best" || x.group === "both");
+
+      const q = safeStr(state.es2Search).trim().toLowerCase();
+      let filtered = base.filter(item => {
+        if (state.es2Sector !== "ALL" && item.sector !== state.es2Sector) return false;
+        if (!q) return true;
+        return [item.name, item.ticker, item.sector, item.trigger].map(safeStr).join(" ").toLowerCase().includes(q);
+      });
+
+      const dir = state.es2SortDir === "asc" ? 1 : -1;
+      filtered.sort((a, b) => {
+        if (state.es2SortKey === "name") return safeStr(a.name).localeCompare(safeStr(b.name)) * dir;
+        if (state.es2SortKey === "sector") return safeStr(a.sector).localeCompare(safeStr(b.sector)) * dir || (b.mcap - a.mcap);
+        if (state.es2SortKey === "days") return (a.days - b.days) * dir || (b.mcap - a.mcap);
+        return (a.mcap - b.mcap) * dir;
+      });
+
+      return filtered;
+    }
+
+    function mountEs2Shell() {
+      const root = document.getElementById("appRoot");
+      const active = state.es2Active;
+      const deleted = state.es2Deleted;
+      const newCount = active.filter(x => x.isNew).length;
+      const es2Count = active.filter(x => x.group === "es2" || x.group === "both").length;
+      const bestCount = active.filter(x => x.group === "best" || x.group === "both").length;
+      const sectors = Array.from(new Set([...active, ...deleted].map(x => x.sector))).sort();
+      const sortVal = `${state.es2SortKey}_${state.es2SortDir}`;
+
+      root.innerHTML = `
+        <div class="controls-panel">
+          <div class="pill-strip" id="es2ListPills">
+            <button class="pill-btn ${state.es2List === "all" ? "active" : ""}" data-list="all">All Active (${active.length})</button>
+            <button class="pill-btn ${state.es2List === "new" ? "active-pos" : ""}" data-list="new">+ New Additions (${newCount})</button>
+            <button class="pill-btn ${state.es2List === "deleted" ? "active-neg" : ""}" data-list="deleted">− Deletions (${deleted.length})</button>
+            <button class="pill-btn ${state.es2List === "es2" ? "active" : ""}" data-list="es2">StockScans Early Stage 2 (${es2Count})</button>
+            <button class="pill-btn ${state.es2List === "best" ? "active" : ""}" data-list="best">High Signal Overlap (${bestCount})</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="es2SearchInput" class="search-input" type="text" value="${esc(state.es2Search)}" placeholder="Search stock, ticker, sector, or trigger..." autocomplete="off" />
+              <button id="es2ClearSearch" class="search-clear ${state.es2Search ? "visible" : ""}" title="Clear">×</button>
+            </div>
+
+            <select id="es2SectorSel" class="select-ctrl" aria-label="Sector filter">
+              <option value="ALL">All Sectors (${sectors.length})</option>
+              ${sectors.map(sec => `<option value="${esc(sec)}" ${state.es2Sector === sec ? "selected" : ""}>${esc(sec)}</option>`).join("")}
+            </select>
+
+            <select id="es2SortSel" class="select-ctrl" aria-label="Sort by">
+              <option value="mcap_desc" ${sortVal === "mcap_desc" ? "selected" : ""}>Market Cap: High → Low</option>
+              <option value="mcap_asc" ${sortVal === "mcap_asc" ? "selected" : ""}>Market Cap: Low → High</option>
+              <option value="days_asc" ${sortVal === "days_asc" ? "selected" : ""}>Newest Added First</option>
+              <option value="days_desc" ${sortVal === "days_desc" ? "selected" : ""}>Longest in List</option>
+              <option value="sector_asc" ${sortVal === "sector_asc" ? "selected" : ""}>Sector: A → Z</option>
+              <option value="name_asc" ${sortVal === "name_asc" ? "selected" : ""}>Stock Name: A → Z</option>
+            </select>
+
+            <select id="es2PageSizeSel" class="select-ctrl" aria-label="Rows per page">
+              <option value="25" ${state.es2PageSize === 25 ? "selected" : ""}>25 / page</option>
+              <option value="50" ${state.es2PageSize === 50 ? "selected" : ""}>50 / page</option>
+              <option value="100" ${state.es2PageSize === 100 ? "selected" : ""}>100 / page</option>
+            </select>
+          </div>
+        </div>
+        <div class="es2-method-note">
+          <strong>How to read this screen:</strong> StockScans' Early Stage 2 scan looks for a 10W/30W golden crossover 2–5 weeks old, positive 1W relative strength versus the Nifty 500, and market cap of at least ₹1,000 Cr. This is an early-stage candidate screen, not a complete Weinstein Stage 2 certification. Validate weekly price above the 30W average, 30W above 40W, and positive 26W relative strength. “Days since added” is the calendar age of this dashboard's first observation.
+        </div>
+        <div id="es2TableMount"></div>
+      `;
+
+      const sInput = document.getElementById("es2SearchInput");
+      const sClear = document.getElementById("es2ClearSearch");
+
+      sInput.addEventListener("input", e => {
+        state.es2Search = safeStr(e.target.value);
+        state.es2Page = 1;
+        sClear.classList.toggle("visible", state.es2Search.length > 0);
+        renderEs2Table();
+      });
+
+      sClear.addEventListener("click", () => {
+        state.es2Search = "";
+        sInput.value = "";
+        sClear.classList.remove("visible");
+        state.es2Page = 1;
+        sInput.focus();
+        renderEs2Table();
+      });
+
+      document.getElementById("es2ListPills").addEventListener("click", e => {
+        const b = e.target.closest(".pill-btn");
+        if (!b) return;
+        state.es2List = b.dataset.list;
+        state.es2Page = 1;
+        document.querySelectorAll("#es2ListPills .pill-btn").forEach(btn => {
+          btn.classList.remove("active", "active-pos", "active-neg");
+          if (btn.dataset.list === state.es2List) {
+            btn.classList.add(state.es2List === "new" ? "active-pos" : (state.es2List === "deleted" ? "active-neg" : "active"));
+          }
+        });
+        renderEs2Table();
+      });
+
+      document.getElementById("es2SectorSel").addEventListener("change", e => {
+        state.es2Sector = e.target.value;
+        state.es2Page = 1;
+        renderEs2Table();
+      });
+
+      document.getElementById("es2SortSel").addEventListener("change", e => {
+        const [k, d] = e.target.value.split("_");
+        state.es2SortKey = k;
+        state.es2SortDir = d;
+        state.es2Page = 1;
+        renderEs2Table();
+      });
+
+      document.getElementById("es2PageSizeSel").addEventListener("change", e => {
+        state.es2PageSize = Number(e.target.value);
+        state.es2Page = 1;
+        renderEs2Table();
+      });
+
+      renderEs2Table();
+    }
+
+    function renderEs2Table() {
+      const mount = document.getElementById("es2TableMount");
+      if (!mount) return;
+
+      const filtered = getEs2FilteredList();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.es2PageSize));
+      if (state.es2Page > totalPages) state.es2Page = totalPages;
+      const startIdx = (state.es2Page - 1) * state.es2PageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + state.es2PageSize);
+
+      const arrow = (key) => {
+        if (state.es2SortKey !== key) return `<span class="sort-arrow">⇅</span>`;
+        return `<span class="sort-arrow">${state.es2SortDir === "asc" ? "▲" : "▼"}</span>`;
+      };
+
+      mount.innerHTML = `
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="es2-table">
+              <thead>
+                <tr>
+                  <th class="col-sl" data-sort="mcap">Sl No</th>
+                  <th class="${state.es2SortKey === "name" ? "sorted" : ""}" data-sort="name">Stock Name ${arrow("name")}</th>
+                  <th class="num ${state.es2SortKey === "mcap" ? "sorted" : ""}" data-sort="mcap">Market Cap (₹ Cr) ${arrow("mcap")}</th>
+                  <th class="${state.es2SortKey === "sector" ? "sorted" : ""}" data-sort="sector">Sector ${arrow("sector")}</th>
+                  <th class="${state.es2SortKey === "days" ? "sorted" : ""}" data-sort="days">${state.es2List === "deleted" ? "Status / Days" : "Days Since Added"} ${arrow("days")}</th>
+                  <th>Probable Reason / Stage 2 Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pageRows.length ? pageRows.map((item, idx) => {
+                  const sl = startIdx + idx + 1;
+                  const dotCls = item.isDeleted ? "dot-deleted" : (item.isNew ? "dot-new" : "dot-active");
+                  const dayCls = item.isDeleted ? "exited" : (item.isNew ? "fresh" : "");
+                  const dayText = item.isDeleted ? item.dateLabel : (item.days <= 4 ? `${item.days}d (New)` : `${item.days}d`);
+                  const url = `https://www.stockscans.in/company/NSE:${encodeURIComponent(item.ticker)}`;
+                  return `
+                    <tr>
+                      <td class="col-sl">${sl}</td>
+                      <td class="stock-cell">
+                        <div class="stock-top">
+                          <span class="status-dot ${dotCls}"></span>
+                          <span class="stock-name">${esc(item.name)}</span>
+                        </div>
+                        <div class="stock-sub">
+                          <span class="ticker-badge">${esc(item.ticker)}</span>
+                          <a class="ss-link" href="${url}" target="_blank" rel="noopener noreferrer">StockScans ↗</a>
+                        </div>
+                      </td>
+                      <td class="num"><span class="mcap-val">${fmtMcap(item.mcap)}</span></td>
+                      <td><span class="sector-pill">${esc(item.sector)}</span></td>
+                      <td class="days-cell">
+                        <span class="days-badge ${dayCls}">${esc(dayText)}</span>
+                        ${item.isDeleted ? "" : `<span class="days-sub">${esc(item.dateLabel)}</span>`}
+                      </td>
+                      <td class="trigger-cell">${esc(item.trigger)}</td>
+                    </tr>
+                  `;
+                }).join("") : `<tr><td colspan="6" style="padding:36px;text-align:center;color:var(--text-secondary);">No stocks match your current filter or search criteria.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span class="mono">Showing ${total ? startIdx + 1 : 0}–${Math.min(startIdx + state.es2PageSize, total)} of ${total} stocks</span>
+            <div class="page-controls">
+              <button id="prevPageBtn" class="page-btn" ${state.es2Page <= 1 ? "disabled" : ""}>← Prev</button>
+              <span class="mono" style="padding:0 6px;">Page ${state.es2Page} / ${totalPages}</span>
+              <button id="nextPageBtn" class="page-btn" ${state.es2Page >= totalPages ? "disabled" : ""}>Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mount.querySelectorAll("thead th[data-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (state.es2SortKey === k) {
+            state.es2SortDir = state.es2SortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.es2SortKey = k;
+            state.es2SortDir = (k === "name" || k === "sector" || k === "days") ? "asc" : "desc";
+          }
+          const sel = document.getElementById("es2SortSel");
+          if (sel) sel.value = `${state.es2SortKey}_${state.es2SortDir}`;
+          renderEs2Table();
+        });
+      });
+
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        if (state.es2Page > 1) { state.es2Page--; renderEs2Table(); }
+      });
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        if (state.es2Page < totalPages) { state.es2Page++; renderEs2Table(); }
+      });
+    }
+
+    // =========================================================================
+    // 9. SYNC, EXPORT/IMPORT & GLOBAL LISTENERS
+    // =========================================================================
+    async function syncFromUrl(url) {
+      if (!url) return toast("Please enter a JSON URL first.");
+      try {
+        const separator = url.includes("?") ? "&" : "?";
+        const res = await fetch(url + separator + "v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (Array.isArray(data.newSignals)) {
+          const editorial = state.newSignals.filter(x => x.sourceType !== "Quant Scan");
+          const merged = [...editorial, ...data.newSignals];
+          const unique = new Map();
+          merged.forEach(x => {
+            const key = [safeStr(x.ticker || x.name), (Array.isArray(x.cats) ? x.cats.join(",") : ""), safeStr(x.channel || "")].join("|");
+            if (!unique.has(key)) unique.set(key, x);
+          });
+          state.newSignals = Array.from(unique.values());
+        }
+        if (Array.isArray(data.es2Active)) state.es2Active = data.es2Active;
+        if (Array.isArray(data.es2Deleted)) state.es2Deleted = data.es2Deleted;
+        if (data.asOf) {
+          state.asOf = data.asOf;
+          document.getElementById("headerSubtitle").textContent = `Indian Equity Research · StockScans · Updated ${data.asOf}`;
+          const status = document.getElementById("syncStatusText");
+          if (status) status.textContent = "Snapshot: " + data.asOf;
+        }
+        render();
+        toast("Synced latest nightly snapshot!");
+      } catch (err) {
+        toast("Sync failed: " + err.message);
+      }
+    }
+
+    document.querySelectorAll(".font-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFontSize(Number(btn.dataset.fs)));
+    });
+
+    document.getElementById("tabNew").addEventListener("click", () => { state.section = "new"; render(); });
+    document.getElementById("tabEs2").addEventListener("click", () => { state.section = "es2"; render(); });
+
+    const modal = document.getElementById("syncModal");
+    document.getElementById("openSyncBtn").addEventListener("click", () => {
+      document.getElementById("remoteUrlInput").value = state.remoteUrl;
+      document.getElementById("autoSyncCheck").checked = state.autoSync;
+      modal.classList.add("open");
+    });
+    document.getElementById("closeSyncBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("syncNowBtn").addEventListener("click", () => {
+      state.remoteUrl = document.getElementById("remoteUrlInput").value.trim();
+      state.autoSync = document.getElementById("autoSyncCheck").checked;
+      localStorage.setItem(STORE.URL, state.remoteUrl);
+      localStorage.setItem(STORE.AUTO_SYNC, String(state.autoSync));
+      syncFromUrl(state.remoteUrl);
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = { asOf: state.asOf, newSignals: state.newSignals, es2Active: state.es2Active, es2Deleted: state.es2Deleted };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "chandan-scanner-data.json";
+      a.click();
+      toast("Exported chandan-scanner-data.json");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (Array.isArray(d.newSignals)) state.newSignals = d.newSignals;
+          if (Array.isArray(d.es2Active)) state.es2Active = d.es2Active;
+          if (Array.isArray(d.es2Deleted)) state.es2Deleted = d.es2Deleted;
+          render();
+          modal.classList.remove("open");
+          toast("Loaded " + f.name);
+        } catch (err) { toast("Invalid JSON: " + err.message); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+
+    // =========================================================================
+    // 10. INIT
+    // =========================================================================
+    applyFontSize(state.fontSize);
+    render();
+    if (state.autoSync && state.remoteUrl) syncFromUrl(state.remoteUrl);
+  </script>
+</body>
+</html>
