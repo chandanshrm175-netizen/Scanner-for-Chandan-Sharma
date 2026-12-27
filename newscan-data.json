@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "asOf": "27 Dec 2026",
   "marketAsOf": "2026-12-25",
-  "generatedAt": "2026-12-27T12:02:00+05:30",
+  "generatedAt": "2026-12-27T06:42:20.056Z",
   "refreshStatus": "Initial snapshot assembled from the connected StockScans account on 27 Dec 2026.",
   "newSignals": [
     {
@@ -9697,7 +9697,7 @@
       "probableReason": "Exited Early Stage 2 window (>5 weeks post 10W/30W crossover); transitioned into mature Stage 2.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "LT",
@@ -9711,7 +9711,7 @@
       "probableReason": "Aged out of 2–5 week Golden Cross window after sustained Stage 2 advance.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "POWERINDIA",
@@ -9725,7 +9725,7 @@
       "probableReason": "Graduated into full Stage 2 momentum (>5 weeks post Golden Cross).",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "HDFCAMC",
@@ -9739,7 +9739,7 @@
       "probableReason": "Exited Early Stage 2 window after strong Q2–Q3 asset management advance.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "MAXHEALTH",
@@ -9753,7 +9753,7 @@
       "probableReason": "Aged out of Early Stage 2 window after strong hospital sector advance.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "GVT&D",
@@ -9767,7 +9767,7 @@
       "probableReason": "Graduated from Early Stage 2 into extended Stage 2 trend.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "UNITDSPR",
@@ -9781,7 +9781,7 @@
       "probableReason": "Pulled back below 10W VSTOP after Q3 festive consolidation.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "ITCHOTELS",
@@ -9795,7 +9795,7 @@
       "probableReason": "Dropped from Best Early Stage 2 on 10W VSTOP pullback.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "FORCEMOT",
@@ -9809,7 +9809,7 @@
       "probableReason": "Aged out of 2–5 week Golden Cross window after strong rally.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "LICHSGFIN",
@@ -9823,7 +9823,7 @@
       "probableReason": "Dropped below VSTOP 10W support.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "CDSL",
@@ -9837,7 +9837,7 @@
       "probableReason": "Exited on capital-market consolidation.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "AFFLE",
@@ -9851,7 +9851,7 @@
       "probableReason": "Dropped below 10W VSTOP on ad-tech digestion.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "CHOICEIN",
@@ -9865,7 +9865,7 @@
       "probableReason": "Exited on short-term relative strength moderation.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "J&KBANK",
@@ -9879,7 +9879,7 @@
       "probableReason": "Pulled back below 10W VSTOP support.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "BANCOINDIA",
@@ -9893,7 +9893,7 @@
       "probableReason": "Aged out of Early Stage 2 window after Q3 auto-ancillary run.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "JLHL",
@@ -9907,7 +9907,7 @@
       "probableReason": "Exited Best Early Stage 2 on short-term VSTOP breach.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "LEMONTREE",
@@ -9921,7 +9921,7 @@
       "probableReason": "Dropped below 10W VSTOP after 7-day active streak.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "BALUFORGE",
@@ -9935,7 +9935,7 @@
       "probableReason": "Exited on short-term consolidation below VSTOP.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "AGIIL",
@@ -9949,7 +9949,7 @@
       "probableReason": "Lost 1W relative strength vs Nifty 500.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "HUBTOWN",
@@ -9963,7 +9963,7 @@
       "probableReason": "Pulled back below 10W VSTOP support.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "HAWKINCOOK",
@@ -9977,7 +9977,7 @@
       "probableReason": "Exited Early Stage 2 on consumer durables consolidation.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "KESAR",
@@ -9991,7 +9991,7 @@
       "probableReason": "Dropped below VSTOP 10W.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "ARVSMART",
@@ -10005,7 +10005,7 @@
       "probableReason": "Exited on realty sector digestion.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "AJMERA",
@@ -10019,7 +10019,7 @@
       "probableReason": "Dropped below 10W VSTOP support.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-23"
     },
     {
       "ticker": "ZENTEC",
@@ -10033,7 +10033,7 @@
       "probableReason": "Exited cohort on defence order-timing consolidation.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-18"
     },
     {
       "ticker": "TRENT",
@@ -10047,7 +10047,7 @@
       "probableReason": "Pulled back below 10W VSTOP after steep Q2 valuation re-rating.",
       "isDeleted": true,
       "isNew": false,
-      "exitDate": "2026-12-27"
+      "exitDate": "2026-12-11"
     }
   ],
   "marketSnapshot": {
