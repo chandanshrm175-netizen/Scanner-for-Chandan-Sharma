@@ -1,0 +1,45 @@
+name: Nightly StockScans Refresh
+
+on:
+  schedule:
+    # 9:30 PM Asia/Kolkata (UTC+5:30), daily
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockscans-nightly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out dashboard
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch StockScans snapshot and preserve history
+        env:
+          STOCKSCANS_SNAPSHOT_URL: ${{ secrets.STOCKSCANS_SNAPSHOT_URL }}
+          STOCKSCANS_SNAPSHOT_TOKEN: ${{ secrets.STOCKSCANS_SNAPSHOT_TOKEN }}
+        run: node scripts/generate-scanner.js
+
+      - name: Commit refreshed snapshot
+        run: |
+          git config user.name "stockscans-refresh-bot"
+          git config user.email "stockscans-refresh-bot@users.noreply.github.com"
+          git add newscan-data.json
+          if git diff --cached --quiet; then
+            echo "No snapshot changes."
+            exit 0
+          fi
+          git commit -m "Refresh StockScans snapshot $(date -u +'%Y-%m-%d')"
+          git push
